@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>경험착즙기 · 취준생 자소서 경험 정리기</title>
+  <style>
+    :root {
+      --bg: #FFFBF4;
+      --surface: #FFFFFF;
+      --surface-soft: #FFF3E4;
+      --border: #F2DFC8;
+      --text: #1F1915;
+      --text-muted: #78695E;
+      --accent: #FF6B1A;
+      --accent-soft: #FFE8D6;
+      --mint: #129468;
+      --mint-soft: #E3F7EF;
+      --shadow: 0 6px 20px rgba(80, 42, 12, 0.07);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171310;
+        --surface: #221C18;
+        --surface-soft: #2D231C;
+        --border: #3D3027;
+        --text: #FAF4EE;
+        --text-muted: #B0A093;
+        --accent: #FF7E38;
+        --accent-soft: #3D2516;
+        --mint: #34D399;
+        --mint-soft: #133126;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FF8A3D 0%, #FF570A 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(255, 107, 26, 0.28);
+    }
+
+    .brand-title {
+      font-size: 23px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 740px) {
+      .layout {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .badge-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .cat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .cat-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .cat-btn .pct {
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .cat-guide {
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .cat-guide strong { color: var(--text); }
+
+    .row-2 {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .small-input {
+      flex: 1;
+      min-width: 150px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--text);
+      padding: 8px 11px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .len-pills { display: flex; gap: 5px; }
+
+    .len-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .len-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+      color: var(--text);
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+      resize: vertical;
+      outline: none;
+    }
+
+    textarea:focus { border-color: var(--accent); }
+
+    .raw-input { min-height: 135px; margin-bottom: 12px; }
+
+    .primary-btn {
+      appearance: none;
+      border: none;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FF7B29 0%, #FF570A 100%);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(255, 87, 10, 0.25);
+    }
+
+    .prompt-box {
+      min-height: 220px;
+      font-size: 12.5px;
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sec-btn {
+      flex: 1;
+      min-width: 120px;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .sec-btn.done {
+      background: var(--mint-soft);
+      border-color: var(--mint);
+      color: var(--mint);
+    }
+
+    .save-area {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .save-area label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .exp-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+    }
+
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .exp-body {
+      font-size: 13px;
+      white-space: pre-wrap;
+      margin: 0;
+    }
+
+    .del-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="10" fill="#FFF3E4" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="2"/>
+            <path d="M14 4V24M4 14H24M6.9 6.9L21.1 21.1M21.1 6.9L6.9 21.1" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="14" cy="14" r="2.5" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">경험착즙기</h1>
+          <p class="brand-sub">친구한테 말하듯 쓰면, 자소서 변환 프롬프트를 바로 뽑아드려요</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="card">
+        <div class="section-head">
+          <h2 class="section-title">🍊 1. 내 경험 적기</h2>
+          <span class="badge-hint">자소서 빈출 TOP 5</span>
+        </div>
+
+        <div class="cat-grid" id="catGrid"></div>
+        <div class="cat-guide" id="catGuide"></div>
+
+        <div class="row-2">
+          <input id="jobInput" class="small-input" type="text" placeholder="지원 직무 (예: 콘텐츠 마케터)" />
+          <div class="len-pills" id="lenPills">
+            <button type="button" class="len-btn" data-len="500자">500자</button>
+            <button type="button" class="len-btn active" data-len="700자">700자</button>
+            <button type="button" class="len-btn" data-len="1000자">1000자</button>
+          </div>
+        </div>
+
+        <textarea
+          id="rawInput"
+          class="raw-input"
+          placeholder="친구한테 톡 보내듯 편하게 적어 보세요!&#10;예) 동아리 릴스 처음엔 조회수 200밖에 안 나왔는데, 잘 되는 계정 30개 분석해서 첫 2초 자막 바꾸니까 2주 만에 10만 넘김"
+        ></textarea>
+
+        <button type="button" id="genBtn" class="primary-btn">🍊 자소서 변환 프롬프트 뽑기</button>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2 class="section-title">📋 2. AI에 바로 붙여넣기</h2>
+          <span class="badge-hint">ChatGPT · Claude용</span>
+        </div>
+
+        <textarea id="promptOut" class="prompt-box" readonly placeholder="왼쪽에 경험을 적고 버튼을 누르면 완성된 프롬프트가 나와요."></textarea>
+
+        <div class="btn-row">
+          <button type="button" id="copyBtn" class="sec-btn">📋 프롬프트 복사</button>
+          <a href="https://chatgpt.com" target="_blank" rel="noopener" class="sec-btn">ChatGPT 열기 ↗</a>
+          <a href="https://claude.ai" target="_blank" rel="noopener" class="sec-btn">Claude 열기 ↗</a>
+        </div>
+
+        <div class="save-area">
+          <label for="resultInput">🧃 변환된 자소서 보관함 (이 브라우저에 저장)</label>
+          <textarea id="resultInput" style="min-height:90px; margin-bottom:8px;" placeholder="AI가 써 준 자소서를 여기에 붙여넣고 저장해 두세요!"></textarea>
+          <button type="button" id="saveResultBtn" class="sec-btn" style="width:100%;">💾 보관함에 저장하기</button>
+          <div class="exp-list" id="expList"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const CATEGORIES = [
+      { id: "직무역량", icon: "💼", pct: "46.7%", guide: "<strong>직무역량 (출제 1위)</strong> · 전공·인턴·프로젝트에서 배운 기술/지식을 실제 성과로 연결한 경험이 좋아요." },
+      { id: "도전·성취", icon: "🔥", pct: "16.7%", guide: "<strong>도전·성취 (출제 2위)</strong> · 기준보다 높은 목표를 세우고, 나만의 실행 계획으로 이뤄낸 과정이 핵심이에요." },
+      { id: "협업·갈등", icon: "🤝", pct: "15.9%", guide: "<strong>협업·갈등 (출제 3위)</strong> · 상대 입장 + 내가 취한 구체적 조율 행동 + 팀 결과 순서로 쓰면 감점이 없어요." },
+      { id: "문제해결", icon: "💡", pct: "11.6%", guide: "<strong>문제해결 (출제 4위)</strong> · 기존 방식의 한계를 찾고, 새로운 시도나 데이터/도구로 개선한 수치를 담아 보세요." },
+      { id: "실패·극복", icon: "🩹", pct: "8.2%", guide: "<strong>실패·극복 (출제 5위)</strong> · 실패 자체보다 원인 분석과 다음 행동에서 무엇이 달라졌는지가 중요해요." },
+      { id: "자동분류", icon: "✨", pct: "추천", guide: "<strong>자동 분류</strong> · 어떤 유형인지 애매하면 일단 편하게 적으세요. AI가 가장 잘 맞는 유형으로 골라 줍니다." }
+    ];
+
+    let selectedCat = "직무역량";
+    let selectedLen = "700자";
+
+    const catGrid = document.getElementById("catGrid");
+    const catGuide = document.getElementById("catGuide");
+    const jobInput = document.getElementById("jobInput");
+    const lenPills = document.getElementById("lenPills");
+    const rawInput = document.getElementById("rawInput");
+    const genBtn = document.getElementById("genBtn");
+    const promptOut = document.getElementById("promptOut");
+    const copyBtn = document.getElementById("copyBtn");
+    const resultInput = document.getElementById("resultInput");
+    const saveResultBtn = document.getElementById("saveResultBtn");
+    const expList = document.getElementById("expList");
+
+    function renderCats() {
+      catGrid.innerHTML = "";
+      CATEGORIES.forEach(c => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "cat-btn" + (c.id === selectedCat ? " active" : "");
+        b.innerHTML = `<span>${c.icon}</span><span>${c.id}</span><span class="pct">${c.pct}</span>`;
+        b.onclick = () => { selectedCat = c.id; renderCats(); };
+        catGrid.appendChild(b);
+      });
+      catGuide.innerHTML = CATEGORIES.find(c => c.id === selectedCat).guide;
+    }
+
+    lenPills.querySelectorAll(".len-btn").forEach(b => {
+      b.onclick = () => {
+        selectedLen = b.dataset.len;
+        lenPills.querySelectorAll(".len-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+      };
+    });
+
+    function buildPrompt() {
+      const raw = rawInput.value.trim();
+      if (!raw) {
+        alert("먼저 왼쪽 칸에 경험을 편하게 적어 주세요!");
+        return;
+      }
+      const job = jobInput.value.trim() || "신입/인턴 (직무 미지정)";
+      const catText = selectedCat === "자동분류"
+        ? "직무역량 / 도전·성취 / 협업·갈등 / 문제해결 / 실패·극복 중 가장 어울리는 유형을 자동으로 선택해 줘."
+        : `[${selectedCat}] 유형 문항에 맞춰 작성해 줘.`;
+
+      promptOut.value = `너는 국내 대기업·중견기업 채용 서류 합격을 돕는 전문 자소서 컨설턴트야.
+아래에 내가 친구한테 말하듯 편하게 적은 경험 원문을 바탕으로, 실제 자기소개서에 바로 제출할 수 있는 수준의 글로 바꿔 줘.
+
+[조건]
+- 지원 직무: ${job}
+- 문항 유형: ${catText}
+- 목표 분량: 공백 포함 약 ${selectedLen}
+- 구조: 두괄식 [소제목] → 상황/문제(S/T) → 내가 한 구체적 행동(A) → 수치·변화 중심 결과(R) → 직무 연결 배운 점
+- 주의: 원문에 없는 성과나 숫자를 지어내지 말고, 보완하면 좋을 수치나 디테일이 있다면 마지막에 질문 2개만 덧붙여 줘.
+- '열정과 도전정신으로', '단순히 A를 넘어 B' 같은 상투적 표현은 빼고 담백하고 논리적인 문체로 써 줘.
+
+[내 경험 원문]
+${raw}`;
+    }
+
+    genBtn.onclick = buildPrompt;
+
+    copyBtn.onclick = async () => {
+      if (!promptOut.value.trim()) buildPrompt();
+      if (!promptOut.value.trim()) return;
+      try {
+        await navigator.clipboard.writeText(promptOut.value);
+      } catch (e) {
+        promptOut.select();
+        document.execCommand("copy");
+      }
+      copyBtn.textContent = "✅ 복사 완료!";
+      copyBtn.classList.add("done");
+      setTimeout(() => {
+        copyBtn.textContent = "📋 프롬프트 복사";
+        copyBtn.classList.remove("done");
+      }, 1500);
+    };
+
+    function loadSaved() {
+      try {
+        return JSON.parse(localStorage.getItem("juicer_saved") || "[]");
+      } catch (e) { return []; }
+    }
+
+    function renderSaved() {
+      const list = loadSaved();
+      expList.innerHTML = "";
+      list.forEach((item, idx) => {
+        const div = document.createElement("div");
+        div.className = "exp-item";
+        div.innerHTML = `
+          <div class="exp-top">
+            <span class="tag">${item.cat}</span>
+            <button type="button" class="del-btn">삭제</button>
+          </div>
+          <p class="exp-body"></p>
+        `;
+        div.querySelector(".exp-body").textContent = item.text;
+        div.querySelector(".del-btn").onclick = () => {
+          const next = loadSaved();
+          next.splice(idx, 1);
+          localStorage.setItem("juicer_saved", JSON.stringify(next));
+          renderSaved();
+        };
+        expList.appendChild(div);
+      });
+    }
+
+    saveResultBtn.onclick = () => {
+      const text = resultInput.value.trim();
+      if (!text) return;
+      const list = loadSaved();
+      list.unshift({ cat: selectedCat, text, at: new Date().toISOString() });
+      localStorage.setItem("juicer_saved", JSON.stringify(list));
+      resultInput.value = "";
+      renderSaved();
+    };
+
+    renderCats();
+    renderSaved();
+  </script>
+</body>
+</html>
