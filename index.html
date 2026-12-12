@@ -918,10 +918,6 @@
       .replace(/안 되/g, '되지 않')
       .replace(/안 맞/g, '맞지 않')
       .replace(/잘 안 /g, '제대로 ')
-      .replace(/했는데/g, '했으나')
-      .replace(/였는데/g, '였으나')
-      .replace(/됐는데/g, '됐으나')
-      .replace(/인데/g, '이었으나')
       .replace(/엄청/g, '크게')
       .replace(/되게/g, '상당히')
       .replace(/진짜/g, '실제')
@@ -944,10 +940,9 @@
   function speak(t) {
     var x = String(t || '').trim().replace(/[,;.]+$/, '');
     if (!x) return '';
-    if (/(었|았|였)다$/.test(x)) return x.replace(/다$/, '습니다.');
     if (/이다$/.test(x)) return x.replace(/이다$/, '입니다.');
     if (/는데$/.test(x)) return x + '요.';
-    if (/다$/.test(x)) return x + '.';
+    if (/다$/.test(x)) return x.slice(0, -1) + '습니다.';
     if (/(음|함)$/.test(x)) return x + '.';
     return x + '입니다.';
   }
@@ -1057,7 +1052,7 @@
     var parts = [];
     var sT = '';
     if (sF && tF) {
-      sT = /(으나|는데)$/.test(sF) ? sF + ', ' + tF : sF + '. ' + tF;
+      sT = /(는데)$/.test(sF) ? sF + ', ' + tF : sF + '. ' + tF;
     } else if (sF) {
       sT = sF;
     } else if (tF) {
