@@ -859,13 +859,20 @@
     }
 
     var filled = { S: false, T: false, A: false, R: false };
+    var assigned = {};
+    for (var a1 = 0; a1 < SLOTS.length; a1++) {
+      var kk1 = SLOTS[a1];
+      for (var a2 = 0; a2 < ev[kk1].length; a2++) assigned[norm(ev[kk1][a2])] = true;
+    }
     for (var s2 = 0; s2 < SLOTS.length; s2++) {
       var k2 = SLOTS[s2];
       filled[k2] = max[k2] >= 2;
-      /* 채워진 판정인데 근거 문장이 다른 칸으로 배정된 경우 보완 */
+      /* 채워진 판정인데 근거 문장이 다른 칸으로 배정된 경우,
+         아직 어느 칸에도 안 쓰인 문장으로만 보완(중복 방지) */
       if (filled[k2] && !ev[k2].length) {
         var bi = -1, bv = 0;
         for (var q = 0; q < scored.length; q++) {
+          if (assigned[norm(scored[q].c)]) continue;
           if (scored[q].sc[k2] > bv) { bv = scored[q].sc[k2]; bi = q; }
         }
         if (bi >= 0) ev[k2].push(scored[bi].c);
@@ -891,8 +898,13 @@
     x = x.replace(/^[,.\s]+/, '').replace(/[,.\s]+$/, '');
     x = x.replace(/^(?:그래서|그러면|그럼|결국|그니까|그니깐|암튼|일단|약간|진짜|완전|되게|엄청|너무|막|그냥)\s+/, '');
     x = x.replace(/^(?:내가|나는|저는|제가)\s+/, '');
-    x = x.replace(/(었|았|였)어$/, '$1다');
     x = x.replace(/거든$/, '').replace(/거야$/, '').replace(/ㅋ+$/, '');
+    x = x.replace(/(었|았|였)어$/, '$1다');
+    x = x.replace(/([가-힣])어$/, '$1다');
+    x = x.replace(/해$/, '했다');
+    x = x.replace(/돼$/, '됐다');
+    x = x.replace(/([가-힣])아$/, '$1다');
+    x = x.replace(/([가-힣])야$/, '$1다');
     x = x.replace(/[,\s]+$/, '');
     return x;
   }
@@ -1016,7 +1028,11 @@
     var cR = clean(eR.join(' '));
 
     var missing = [];
-    for (var i = 0; i < SLOTS.length; i++) if (!done[SLOTS[i]]) missing.push(SLOTS[i]);
+    for (var i = 0; i < SLOTS.length; i++) {
+      var kk = SLOTS[i];
+      var txt = kk === 'S' ? cS : kk === 'T' ? cT : kk === 'A' ? cA : cR;
+      if (!txt) missing.push(kk);
+    }
 
     var all = [cS, cT, cA, cR].join(' ');
     var terms = collectTerms(all, job);
@@ -1529,6 +1545,11 @@
   function liquidate(auto) {
     if (state.finished) return;
     var result = buildResult({ job: state.job, ev: state.ev, done: state.done, raw: state.raw });
+    for (var di = 0; di < SLOTS.length; di++) {
+      var dk = SLOTS[di];
+      var dv = dk === 'S' ? result.s : dk === 'T' ? result.t : dk === 'A' ? result.a : result.r;
+      if (!dv) { state.done[dk] = false; state.asked[dk] = 0; }
+    }
     state.finished = true;
     state.result = result;
     saveSession();
