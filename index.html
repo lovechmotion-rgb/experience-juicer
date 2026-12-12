@@ -819,7 +819,7 @@
     var as = hasAny(c, A_STRONG);
     if (as.length) { sc.A += 2 * Math.min(as.length, 2); hits.A = hits.A.concat(as); }
     var aw = hasAny(c, A_WEAK);
-    if (aw.length) { sc.A += 1 * Math.min(aw.length, 2); hits.A = hits.A.concat(aw); }
+    if (aw.length) { sc.A += 0.75 * Math.min(aw.length, 2); hits.A = hits.A.concat(aw); }
 
     var rs = hasAny(c, R_STRONG);
     if (rs.length) { sc.R += 2 * Math.min(rs.length, 2); hits.R = hits.R.concat(rs); }
@@ -995,10 +995,24 @@
     var ev = opts.ev;
     var done = opts.done;
 
-    var cS = clean(ev.S.join(' '));
-    var cT = clean(ev.T.join(' '));
-    var cA = clean(ev.A.join(' '));
-    var cR = clean(ev.R.join(' '));
+    /* 같은 문장이 여러 칸에 중복되지 않게 앞 칸부터 정리 */
+    var used = {};
+    function take(arr) {
+      var keep = [];
+      for (var i = 0; i < arr.length; i++) {
+        var n = norm(arr[i]);
+        if (!n || used[n]) continue;
+        used[n] = true;
+        keep.push(arr[i]);
+      }
+      return keep;
+    }
+    var eS = take(ev.S), eT = take(ev.T), eA = take(ev.A), eR = take(ev.R);
+
+    var cS = clean(eS.join(' '));
+    var cT = clean(eT.join(' '));
+    var cA = clean(eA.join(' '));
+    var cR = clean(eR.join(' '));
 
     var missing = [];
     for (var i = 0; i < SLOTS.length; i++) if (!done[SLOTS[i]]) missing.push(SLOTS[i]);
