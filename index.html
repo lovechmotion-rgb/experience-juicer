@@ -1507,7 +1507,7 @@
       for (var j = 0; j < list.length; j++) {
         if (!hasClause(state.ev[k], list[j])) state.ev[k].push(list[j]);
       }
-      if (res.filled[k] && !state.done[k]) {
+      if (res.filled[k] && state.ev[k].length && !state.done[k]) {
         state.done[k] = true;
         newly.push(k);
       }
