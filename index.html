@@ -1,556 +1,1832 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>경험착즙기 · 취준생 자소서 경험 정리기</title>
-  <style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+<title>🍊 경험착즙기</title>
+<meta name="description" content="친구한테 말하듯 경험을 적으면, STAR(상황·과제·행동·결과) 빈칸을 물어봐 주고 자소서용 경험정리본으로 착즙해 주는 사이트" />
+<meta name="theme-color" content="#FF6B1A" />
+<meta property="og:title" content="🍊 경험착즙기" />
+<meta property="og:description" content="카톡하듯 말하면 STAR로 착즙해 주는 자소서 경험 정리기" />
+<style>
+  :root {
+    --bg: #F6EDE2;
+    --surface: #FFFFFF;
+    --surface-2: #FFF6EC;
+    --ink: #241A13;
+    --muted: #85705F;
+    --line: #EADACA;
+    --accent: #FF6B1A;
+    --accent-2: #FF9A3D;
+    --accent-soft: #FFE7D4;
+    --me-1: #FFD966;
+    --me-2: #FFC93C;
+    --me-ink: #3C2B05;
+    --ok: #0E9E68;
+    --shadow: 0 4px 16px rgba(104, 58, 20, 0.10);
+    --app-h: 100dvh;
+  }
+  @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #FFFBF4;
-      --surface: #FFFFFF;
-      --surface-soft: #FFF3E4;
-      --border: #F2DFC8;
-      --text: #1F1915;
-      --text-muted: #78695E;
-      --accent: #FF6B1A;
-      --accent-soft: #FFE8D6;
-      --mint: #129468;
-      --mint-soft: #E3F7EF;
-      --shadow: 0 6px 20px rgba(80, 42, 12, 0.07);
-      --radius: 18px;
+      --bg: #15100D;
+      --surface: #221A15;
+      --surface-2: #2C221B;
+      --ink: #F8F1EA;
+      --muted: #B4A296;
+      --line: #3B2E25;
+      --accent: #FF7E36;
+      --accent-2: #FFA257;
+      --accent-soft: #46281A;
+      --me-1: #FFD25E;
+      --me-2: #F5B92F;
+      --me-ink: #34250A;
+      --ok: #35D39B;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
     }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+  body { display: flex; justify-content: center; }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #171310;
-        --surface: #221C18;
-        --surface-soft: #2D231C;
-        --border: #3D3027;
-        --text: #FAF4EE;
-        --text-muted: #B0A093;
-        --accent: #FF7E38;
-        --accent-soft: #3D2516;
-        --mint: #34D399;
-        --mint-soft: #133126;
-        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      }
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
-      line-height: 1.5;
-    }
-
+  .app {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    height: var(--app-h);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  @media (min-width: 600px) {
     .app {
-      max-width: 920px;
-      margin: 0 auto;
-      padding: 20px 16px 48px;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      box-shadow: 0 0 48px rgba(90, 50, 15, 0.10);
     }
+  }
 
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+  /* ---------- header ---------- */
+  .head {
+    flex: none;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 12px 8px;
+    z-index: 5;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 38px; height: 38px; flex: none;
+    border-radius: 13px;
+    display: grid; place-items: center;
+    font-size: 21px;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    box-shadow: 0 5px 12px rgba(255, 107, 26, 0.30);
+  }
+  .brand-txt { flex: 1; min-width: 0; }
+  .brand-txt h1 {
+    margin: 0;
+    font-size: 17.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  #sub {
+    margin: 1px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .box {
+    flex: none;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    border-radius: 11px;
+    width: 38px; height: 38px;
+    font-size: 17px;
+    cursor: pointer;
+  }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+  .jobs {
+    display: flex;
+    gap: 6px;
+    margin-top: 9px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 1px;
+  }
+  .jobs::-webkit-scrollbar { display: none; }
+  .job {
+    flex: none;
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.18s;
+  }
+  .job.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(255, 107, 26, 0.28);
+  }
 
-    .brand-icon {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #FF8A3D 0%, #FF570A 100%);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 6px 14px rgba(255, 107, 26, 0.28);
-    }
+  .stars { display: flex; gap: 5px; margin-top: 8px; }
+  .st {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 6px;
+    border-radius: 10px;
+    border: 1.5px dashed var(--line);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s;
+    min-width: 0;
+  }
+  .st .dot {
+    width: 19px; height: 19px; flex: none;
+    border-radius: 50%;
+    border: 1.5px dashed var(--muted);
+    display: grid; place-items: center;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+  .st .lb { font-size: 10.5px; letter-spacing: -0.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .st.on {
+    border-style: solid;
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    animation: pop 0.35s ease;
+  }
+  .st.on .dot {
+    border: none;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #fff;
+    box-shadow: 0 0 9px rgba(255, 107, 26, 0.55);
+  }
+  @keyframes pop {
+    0% { transform: scale(0.94); }
+    55% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
 
-    .brand-title {
-      font-size: 23px;
-      font-weight: 800;
-      margin: 0;
-      letter-spacing: -0.02em;
-    }
+  /* ---------- chat ---------- */
+  .chat {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 11px 6px;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(rgba(255, 140, 60, 0.10) 1px, transparent 1px),
+      radial-gradient(rgba(255, 140, 60, 0.05) 1px, transparent 1px);
+    background-size: 18px 18px, 36px 36px;
+    background-position: 0 0, 9px 9px;
+    scroll-behavior: smooth;
+  }
+  .day { text-align: center; margin: 2px 0 14px; }
+  .day span {
+    display: inline-block;
+    background: rgba(120, 90, 60, 0.14);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    backdrop-filter: blur(2px);
+  }
 
-    .brand-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin: 2px 0 0;
-    }
+  .msg { display: flex; align-items: flex-start; gap: 7px; margin-bottom: 10px; }
+  .msg.me { justify-content: flex-end; }
+  .avatar {
+    width: 30px; height: 30px; flex: none;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    font-size: 16px;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    box-shadow: 0 3px 8px rgba(255, 107, 26, 0.25);
+    margin-top: 15px;
+  }
+  .col { max-width: calc(100% - 42px); display: flex; flex-direction: column; align-items: flex-start; }
+  .msg.me .col { align-items: flex-end; max-width: 84%; }
+  .who { font-size: 11px; color: var(--muted); margin: 0 0 3px 2px; font-weight: 600; }
+  .bubble {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    border-top-left-radius: 5px;
+    padding: 9px 12px;
+    font-size: 14.5px;
+    line-height: 1.52;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    box-shadow: var(--shadow);
+  }
+  .msg.me .bubble {
+    background: linear-gradient(135deg, var(--me-1), var(--me-2));
+    color: var(--me-ink);
+    border: none;
+    border-radius: 15px;
+    border-top-right-radius: 5px;
+    font-weight: 500;
+  }
+  .time {
+    font-size: 10.5px;
+    color: var(--muted);
+    margin: 3px 2px 0;
+    opacity: 0.85;
+  }
 
-    .layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    appearance: none;
+    border: 1px solid var(--accent);
+    background: var(--surface);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip:active { transform: scale(0.97); }
+  .chip.juice { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    @media (min-width: 740px) {
-      .layout {
-        grid-template-columns: 1fr 1fr;
-        align-items: start;
-      }
-    }
+  .typing {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    padding: 12px 14px;
+  }
+  .typing i {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--muted);
+    opacity: 0.5;
+    animation: blink 1.1s infinite;
+  }
+  .typing i:nth-child(2) { animation-delay: 0.18s; }
+  .typing i:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes blink {
+    0%, 60%, 100% { opacity: 0.28; transform: translateY(0); }
+    30% { opacity: 0.95; transform: translateY(-2px); }
+  }
 
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
+  /* ---------- result card ---------- */
+  .cardmsg { margin: 4px 0 14px; display: flex; gap: 7px; align-items: flex-start; }
+  .card {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    border-top-left-radius: 5px;
+    box-shadow: 0 8px 24px rgba(104, 58, 20, 0.14);
+    overflow: hidden;
+  }
+  .card-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 11px 14px;
+    background: linear-gradient(135deg, #FF8C3A, #FF5E0A);
+    color: #fff;
+  }
+  .card-top b { font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+  .job-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.24);
+    border-radius: 999px;
+    padding: 2px 8px;
+  }
+  .card-title {
+    margin: 0;
+    padding: 13px 14px 4px;
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .card-body { padding: 6px 14px 14px; }
+  .star-rows { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+  .srow { display: flex; gap: 8px; align-items: flex-start; }
+  .skey {
+    flex: none;
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    display: grid; place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    background: var(--accent-soft);
+    color: var(--accent);
+    margin-top: 1px;
+  }
+  .skey.off { background: transparent; border: 1.5px dashed var(--line); color: var(--muted); }
+  .sval { font-size: 13px; line-height: 1.55; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .sval b { font-weight: 700; color: var(--accent); margin-right: 3px; font-size: 11.5px; }
+  .sval.miss { color: var(--muted); font-size: 12px; }
+  .sval.miss em { font-style: normal; font-weight: 700; color: var(--accent); }
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+  .terms { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
+  .term {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ok);
+    background: rgba(14, 158, 104, 0.10);
+    border-radius: 999px;
+    padding: 3px 9px;
+  }
+  .block { margin-top: 13px; border-top: 1px dashed var(--line); padding-top: 11px; }
+  .block-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .block-head b { font-size: 12.5px; }
+  .mini {
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--muted);
+    border-radius: 8px;
+    padding: 4px 9px;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .essay {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.72;
+    color: var(--ink);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+    background: var(--surface-2);
+    border-radius: 10px;
+    padding: 10px 11px;
+  }
+  .card-actions { display: flex; gap: 7px; margin-top: 13px; }
+  .primary {
+    flex: 1;
+    appearance: none;
+    border: none;
+    border-radius: 11px;
+    padding: 11px 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #FF8C3A, #FF5E0A);
+    box-shadow: 0 5px 14px rgba(255, 94, 10, 0.26);
+    cursor: pointer;
+  }
+  .primary:disabled { opacity: 0.6; box-shadow: none; }
+  .ghost {
+    flex: none;
+    appearance: none;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 11px;
+    padding: 11px 13px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
 
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin: 0;
-    }
+  /* ---------- composer ---------- */
+  .composer {
+    flex: none;
+    display: flex;
+    align-items: flex-end;
+    gap: 7px;
+    padding: 8px 9px calc(8px + env(safe-area-inset-bottom));
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+  }
+  .juice {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 40px;
+    padding: 0 10px 0 8px;
+    border: 1px solid var(--accent);
+    border-radius: 20px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .juice span { font-size: 11.5px; }
+  #input {
+    flex: 1;
+    min-width: 0;
+    max-height: 110px;
+    resize: none;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 9px 13px;
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.45;
+    outline: none;
+  }
+  #input:focus { border-color: var(--accent); }
+  .send {
+    flex: none;
+    width: 40px; height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(255, 107, 26, 0.30);
+  }
+  .send:disabled { opacity: 0.45; box-shadow: none; }
 
-    .badge-hint {
-      font-size: 11px;
-      color: var(--text-muted);
-      background: var(--surface-soft);
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
+  /* ---------- toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(74px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(8px);
+    max-width: min(88vw, 460px);
+    background: rgba(36, 26, 19, 0.94);
+    color: #FFF6EE;
+    font-size: 12.5px;
+    line-height: 1.45;
+    padding: 9px 14px;
+    border-radius: 12px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.24);
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.22s;
+    z-index: 60;
+    text-align: center;
+  }
+  .toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .cat-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 12px;
-    }
+  /* ---------- sheet ---------- */
+  .sheet-wrap { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-end; justify-content: center; }
+  .sheet-bg { position: absolute; inset: 0; background: rgba(20, 12, 6, 0.42); backdrop-filter: blur(2px); }
+  .sheet {
+    position: relative;
+    width: 100%;
+    max-width: 540px;
+    max-height: 86vh;
+    background: var(--surface);
+    border-radius: 20px 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    animation: up 0.24s ease;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  @keyframes up { from { transform: translateY(40px); opacity: 0.6; } to { transform: translateY(0); opacity: 1; } }
+  .sheet-head {
+    flex: none;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 15px 16px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  .sheet-head b { font-size: 15px; }
+  .sheet-close {
+    border: none; background: var(--surface-2); color: var(--muted);
+    border-radius: 9px; padding: 6px 11px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .sheet-body { overflow-y: auto; padding: 12px 16px 22px; }
+  .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 28px 10px; line-height: 1.7; }
+  .item {
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    padding: 11px 12px;
+    margin-bottom: 10px;
+    background: var(--surface-2);
+  }
+  .item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .item-title { font-size: 13px; font-weight: 800; line-height: 1.4; }
+  .item-date { flex: none; font-size: 10.5px; color: var(--muted); }
+  .item-body { margin-top: 7px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+  .item-body p { margin: 0 0 4px; }
+  .item-body b { color: var(--accent); font-weight: 800; margin-right: 4px; }
+  .item-acts { display: flex; gap: 6px; margin-top: 9px; }
+  .item-acts button {
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+    border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  }
+  .item-acts .del { color: #C43C2E; border-color: rgba(196, 60, 46, 0.3); }
 
-    .cat-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 7px 12px;
-      font-size: 13px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .cat-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .cat-btn .pct {
-      font-size: 11px;
-      opacity: 0.78;
-    }
-
-    .cat-guide {
-      background: var(--surface-soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .cat-guide strong { color: var(--text); }
-
-    .row-2 {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .small-input {
-      flex: 1;
-      min-width: 150px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--text);
-      padding: 8px 11px;
-      font-size: 13px;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .len-pills { display: flex; gap: 5px; }
-
-    .len-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text-muted);
-      border-radius: 8px;
-      padding: 5px 9px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .len-btn.active {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    textarea {
-      width: 100%;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      background: var(--bg);
-      color: var(--text);
-      padding: 12px 14px;
-      font-family: inherit;
-      font-size: 14px;
-      line-height: 1.55;
-      resize: vertical;
-      outline: none;
-    }
-
-    textarea:focus { border-color: var(--accent); }
-
-    .raw-input { min-height: 135px; margin-bottom: 12px; }
-
-    .primary-btn {
-      appearance: none;
-      border: none;
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #FF7B29 0%, #FF570A 100%);
-      color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 700;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 8px 18px rgba(255, 87, 10, 0.25);
-    }
-
-    .prompt-box {
-      min-height: 220px;
-      font-size: 12.5px;
-      background: var(--surface-soft);
-      margin-bottom: 10px;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .sec-btn {
-      flex: 1;
-      min-width: 120px;
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: 700;
-      font-family: inherit;
-      text-align: center;
-      text-decoration: none;
-      cursor: pointer;
-    }
-
-    .sec-btn.done {
-      background: var(--mint-soft);
-      border-color: var(--mint);
-      color: var(--mint);
-    }
-
-    .save-area {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .save-area label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .exp-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .exp-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      background: var(--bg);
-    }
-
-    .exp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .exp-body {
-      font-size: 13px;
-      white-space: pre-wrap;
-      margin: 0;
-    }
-
-    .del-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 12px;
-      cursor: pointer;
-    }
-  </style>
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+</style>
 </head>
 <body>
-  <div class="app">
-    <header class="hero">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
-            <circle cx="14" cy="14" r="10" fill="#FFF3E4" fill-opacity="0.25" stroke="#FFFFFF" stroke-width="2"/>
-            <path d="M14 4V24M4 14H24M6.9 6.9L21.1 21.1M21.1 6.9L6.9 21.1" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="14" cy="14" r="2.5" fill="#FFFFFF"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="brand-title">경험착즙기</h1>
-          <p class="brand-sub">친구한테 말하듯 쓰면, 자소서 변환 프롬프트를 바로 뽑아드려요</p>
-        </div>
+<div class="app" id="app">
+  <header class="head">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🍊</div>
+      <div class="brand-txt">
+        <h1>경험착즙기</h1>
+        <p id="sub">STAR 0/4 · 빵꾸 4개</p>
       </div>
-    </header>
-
-    <div class="layout">
-      <section class="card">
-        <div class="section-head">
-          <h2 class="section-title">🍊 1. 내 경험 적기</h2>
-          <span class="badge-hint">자소서 빈출 TOP 5</span>
-        </div>
-
-        <div class="cat-grid" id="catGrid"></div>
-        <div class="cat-guide" id="catGuide"></div>
-
-        <div class="row-2">
-          <input id="jobInput" class="small-input" type="text" placeholder="지원 직무 (예: 콘텐츠 마케터)" />
-          <div class="len-pills" id="lenPills">
-            <button type="button" class="len-btn" data-len="500자">500자</button>
-            <button type="button" class="len-btn active" data-len="700자">700자</button>
-            <button type="button" class="len-btn" data-len="1000자">1000자</button>
-          </div>
-        </div>
-
-        <textarea
-          id="rawInput"
-          class="raw-input"
-          placeholder="친구한테 톡 보내듯 편하게 적어 보세요!&#10;예) 동아리 릴스 처음엔 조회수 200밖에 안 나왔는데, 잘 되는 계정 30개 분석해서 첫 2초 자막 바꾸니까 2주 만에 10만 넘김"
-        ></textarea>
-
-        <button type="button" id="genBtn" class="primary-btn">🍊 자소서 변환 프롬프트 뽑기</button>
-      </section>
-
-      <section class="card">
-        <div class="section-head">
-          <h2 class="section-title">📋 2. AI에 바로 붙여넣기</h2>
-          <span class="badge-hint">ChatGPT · Claude용</span>
-        </div>
-
-        <textarea id="promptOut" class="prompt-box" readonly placeholder="왼쪽에 경험을 적고 버튼을 누르면 완성된 프롬프트가 나와요."></textarea>
-
-        <div class="btn-row">
-          <button type="button" id="copyBtn" class="sec-btn">📋 프롬프트 복사</button>
-          <a href="https://chatgpt.com" target="_blank" rel="noopener" class="sec-btn">ChatGPT 열기 ↗</a>
-          <a href="https://claude.ai" target="_blank" rel="noopener" class="sec-btn">Claude 열기 ↗</a>
-        </div>
-
-        <div class="save-area">
-          <label for="resultInput">🧃 변환된 자소서 보관함 (이 브라우저에 저장)</label>
-          <textarea id="resultInput" style="min-height:90px; margin-bottom:8px;" placeholder="AI가 써 준 자소서를 여기에 붙여넣고 저장해 두세요!"></textarea>
-          <button type="button" id="saveResultBtn" class="sec-btn" style="width:100%;">💾 보관함에 저장하기</button>
-          <div class="exp-list" id="expList"></div>
-        </div>
-      </section>
+      <button type="button" class="box" id="boxBtn" aria-label="내 착즙 보관함 열기">🧃</button>
     </div>
+    <div class="jobs" id="jobs" role="group" aria-label="직무 선택"></div>
+    <div class="stars" id="stars" role="group" aria-label="STAR 진행 상태"></div>
+  </header>
+
+  <main class="chat" id="chat" role="log" aria-live="polite" aria-label="경험착즙기와의 대화"></main>
+
+  <form class="composer" id="composer" autocomplete="off">
+    <button type="button" class="juice" id="juiceBtn" title="지금까지 말한 걸로 바로 뽑기">🍊<span>뽑기</span></button>
+    <textarea id="input" rows="1" placeholder="친구한테 말하듯 편하게 적어봐!" aria-label="경험 입력창"></textarea>
+    <button type="submit" class="send" id="sendBtn" aria-label="보내기">↑</button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-bg" id="sheetBg"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="내 착즙 보관함">
+    <div class="sheet-head">
+      <b>🧃 내 착즙 보관함</b>
+      <button type="button" class="sheet-close" id="sheetClose">닫기</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
   </div>
+</div>
 
-  <script>
-    const CATEGORIES = [
-      { id: "직무역량", icon: "💼", pct: "46.7%", guide: "<strong>직무역량 (출제 1위)</strong> · 전공·인턴·프로젝트에서 배운 기술/지식을 실제 성과로 연결한 경험이 좋아요." },
-      { id: "도전·성취", icon: "🔥", pct: "16.7%", guide: "<strong>도전·성취 (출제 2위)</strong> · 기준보다 높은 목표를 세우고, 나만의 실행 계획으로 이뤄낸 과정이 핵심이에요." },
-      { id: "협업·갈등", icon: "🤝", pct: "15.9%", guide: "<strong>협업·갈등 (출제 3위)</strong> · 상대 입장 + 내가 취한 구체적 조율 행동 + 팀 결과 순서로 쓰면 감점이 없어요." },
-      { id: "문제해결", icon: "💡", pct: "11.6%", guide: "<strong>문제해결 (출제 4위)</strong> · 기존 방식의 한계를 찾고, 새로운 시도나 데이터/도구로 개선한 수치를 담아 보세요." },
-      { id: "실패·극복", icon: "🩹", pct: "8.2%", guide: "<strong>실패·극복 (출제 5위)</strong> · 실패 자체보다 원인 분석과 다음 행동에서 무엇이 달라졌는지가 중요해요." },
-      { id: "자동분류", icon: "✨", pct: "추천", guide: "<strong>자동 분류</strong> · 어떤 유형인지 애매하면 일단 편하게 적으세요. AI가 가장 잘 맞는 유형으로 골라 줍니다." }
-    ];
+<script>
+(function () {
+  'use strict';
 
-    let selectedCat = "직무역량";
-    let selectedLen = "700자";
+  /* =========================================================
+     1. 사전 & 상수
+     ========================================================= */
+  var SLOTS = ['S', 'T', 'A', 'R'];
+  var SLOT_NAME = { S: '상황', T: '과제', A: '행동', R: '결과' };
+  var SLOT_LONG = { S: 'Situation', T: 'Task', A: 'Action', R: 'Result' };
 
-    const catGrid = document.getElementById("catGrid");
-    const catGuide = document.getElementById("catGuide");
-    const jobInput = document.getElementById("jobInput");
-    const lenPills = document.getElementById("lenPills");
-    const rawInput = document.getElementById("rawInput");
-    const genBtn = document.getElementById("genBtn");
-    const promptOut = document.getElementById("promptOut");
-    const copyBtn = document.getElementById("copyBtn");
-    const resultInput = document.getElementById("resultInput");
-    const saveResultBtn = document.getElementById("saveResultBtn");
-    const expList = document.getElementById("expList");
+  var JOB_LIST = [
+    { id: 'marketer', label: '마케터', emoji: '📈' },
+    { id: 'pm', label: '기획·PM', emoji: '🗂' },
+    { id: 'sales', label: '영업·CS', emoji: '🤝' },
+    { id: 'dev', label: '개발·데이터', emoji: '💻' },
+    { id: 'general', label: '일반', emoji: '🙂' }
+  ];
 
-    function renderCats() {
-      catGrid.innerHTML = "";
-      CATEGORIES.forEach(c => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "cat-btn" + (c.id === selectedCat ? " active" : "");
-        b.innerHTML = `<span>${c.icon}</span><span>${c.id}</span><span class="pct">${c.pct}</span>`;
-        b.onclick = () => { selectedCat = c.id; renderCats(); };
-        catGrid.appendChild(b);
-      });
-      catGuide.innerHTML = CATEGORIES.find(c => c.id === selectedCat).guide;
+  function jobLabel(id) {
+    for (var i = 0; i < JOB_LIST.length; i++) if (JOB_LIST[i].id === id) return JOB_LIST[i].label;
+    return '일반';
+  }
+
+  /* --- 상황(S) 단서 --- */
+  var S_ORG = ['동아리', '학회', '공모전', '인턴', '아르바이트', '알바', '프로젝트', '팀플',
+    '수업', '교내', '교외', '대외활동', '부트캠프', '창업', '스타트업', '회사', '매장',
+    '카페', '행사', '축제', '박람회', '학과', '스터디', '봉사', '브랜드', '계정', '채널',
+    '유튜브', '인스타', '인스타그램', '블로그', '팀', '조원', '사장님', '선배', '후배',
+    '동기', '학생회', '자치회', '부스', '가게'];
+  var S_TIME = ['작년', '올해', '재작년', '지난해', '이번 학기', '지난 학기', '방학', '여름',
+    '겨울', '개강', '종강', '처음', '첫', '한 달', '두 달', '세 달', '몇 달', '반년', '일주일',
+    '1학년', '2학년', '3학년', '4학년'];
+
+  /* --- 과제(T) 단서 --- */
+  var T_PROB = ['문제', '어려움', '어려웠', '힘들', '힘겨', '안 됐', '안됐', '안 나왔', '안 나오',
+    '안 됨', '안됨', '잘 안', '낮았', '낮음', '부족', '없었', '없음', '안 맞', '갈등', '싸움',
+    '의견 충돌', '충돌', '삐끗', '실수', '실패', '늦어', '지연', '막혔', '막힘', '엉망',
+    '터졌', '곤란', '안 풀', '걱정', '고민', '불만', '클레임', '컴플레인', '반응 없',
+    '관심 없', '떨어졌', '탈락', '미달', '실적이 안', '매출이 안', '지적', '혼났', '야단',
+    '시간이 없', '사람이 없', '인원이'];
+  var T_GOAL = ['목표', '해야', '맞춰야', '올려야', '늘려야', '줄여야', '개선해야', '해결해야',
+    '도전', '마감', '기한', '데드라인', '처음 맡', '맡았', '맡게', '담당하게', '요청받',
+    '시켰', '필요했', '원했', '기대', '계획', '약속', '정해야', '바꿔야'];
+
+  /* --- 행동(A) 단서 --- */
+  var A_STRONG = ['분석', '조사', '기획', '제작', '편집', '디자인', '작성', '바꾸', '바꿨',
+    '고쳤', '고치', '적용', '도입', '시도', '테스트', '실험', '비교', '정리', '설득', '연락',
+    '제안', '공유', '발송', '모집', '홍보', '인터뷰', '설문', '리서치', '벤치마킹', '자동화',
+    '구축', '개발', '구현', '최적화', '개선하', '개선했', '점검', '회의', '공부', '배웠',
+    '찾아', '검색', '물어', '확인', '세웠', '짰', '짜서', '올렸', '올려서', '찍었', '찍어',
+    '캠페인', '협의', '조율', '중재', '양보', '분담', '배분', '리드', '설계', '피드백',
+    '수정', '보완', '모았', '취합', '요약', '번역', '직접', '먼저', '하나씩', '매일'];
+  var A_WEAK = ['했다', '했어', '했는데', '진행', '운영', '참여', '도와', '맡아', '관리',
+    '함께', '같이', '했음'];
+
+  /* --- 결과(R) 단서 (동사/결과 표현만) --- */
+  var R_STRONG = ['늘었', '늘어났', '늘어', '증가했', '증가', '상승했', '상승', '올랐',
+    '올라갔', '줄었', '줄어', '감소했', '감소', '개선됐', '개선되었', '개선됨', '달성',
+    '성공', '확보', '합격', '붙었', '통과', '수상', '입상', '최우수', '우수상', '금상',
+    '은상', '동상', '반응이 좋', '반응 좋', '좋아졌', '나아졌', '바뀌었', '커졌', '많아졌',
+    '빨라졌', '편해졌', '늘렸', '끌어올', '돌파', '넘었', '넘겼', '전환됐', '벌었', '팔렸',
+    '판매됐', '완주', '1등', '2등', '3등'];
+
+  var METRICS = ['조회수', '시청시간', '완주율', '매출', '수익', '클릭률', '클릭', '전환율',
+    'CPA', 'ROAS', 'CTR', 'CVR', '팔로워', '구독자', '참여자', '방문자', '다운로드', '구매',
+    '가입', '신청', '저장', '댓글', '공유', '만족도', '재구매율', '판매량', '예약', '문의',
+    '응모', '지원자', '수강생', '회원'];
+
+  /* =========================================================
+     2. 직무별 용어 변환 사전
+     ========================================================= */
+  var JARGON = {
+    marketer: [
+      { re: /(?:광고\s*)?(?:효율|성과)[^0-9]{0,10}(\d+(?:\.\d+)?)\s*배/,
+        term: function (m) { return 'ROAS ' + (parseFloat(m[1]) * 100) + '% 달성'; } },
+      { re: /매출[^0-9]{0,6}(\d+(?:\.\d+)?)\s*배/,
+        term: function (m) { return '매출 ' + m[1] + '배 성장'; } },
+      { re: /클릭[^.]{0,8}?(?:늘|증가|상승|올랐|많아)/,
+        term: function () { return 'CTR(클릭률) 개선'; } },
+      { re: /(?:구매|결제|신청|가입|전환)[^.]{0,10}?(?:늘|증가|상승|올랐|전환)/,
+        term: function () { return '전환율(CVR) 상승'; } },
+      { re: /조회수[^.]{0,12}?(\d[\d,.]*\s*(?:만|천|억)?)[^.]{0,6}?(?:넘|돌파|찍|달성)/,
+        term: function (m) { return '오가닉 도달·유입 확대(조회수 ' + String(m[1] || '').trim() + ' 돌파)'; } },
+      { re: /(?:팔로워|구독자)[^.]{0,8}?(?:늘|증가|상승|많아)/,
+        term: function () { return '오가닉 채널 성장(팔로워 증가)'; } },
+      { re: /(?:노출|도달)[^.]{0,8}?(?:늘|증가|상승)/,
+        term: function () { return '노출·도달 확대'; } },
+      { re: /(?:팀|팀원|조원|친구들|사람들)[^.]{0,12}?(?:갈등|싸움|의견 충돌|안 맞|삐끗)/,
+        term: function () { return '이해관계자 조율 및 협업 프로세스 개선'; } },
+      { re: /(?:저장|공유|댓글)[^.]{0,6}?(?:늘|증가|많아)/,
+        term: function () { return '콘텐츠 인게이지먼트 개선'; } },
+      { re: /(?:원가|비용|예산)[^.]{0,6}?(?:줄|절감|낮)/,
+        term: function () { return '비용 효율화(CPA 절감)'; } },
+      { re: /(?:A\/B|에이비|AB)[^.]{0,10}?(?:테스트|비교)/,
+        term: function () { return 'A/B 테스트 기반 최적화'; } },
+      { re: /(?:타깃|타겟)[^.]{0,8}?(?:분석|설정|정했|찾)/,
+        term: function () { return '타깃 세그먼트 정의'; } },
+      { re: /(?:릴스|숏폼|쇼츠|숏츠)[^.]{0,12}?(?:만들|제작|올|찍|운영)/,
+        term: function () { return '숏폼 콘텐츠 제작·운영'; } }
+    ],
+    pm: [
+      { re: /(?:요구사항|니즈|의견)[^.]{0,8}?(?:정리|취합|모았|파악|반영)/,
+        term: function () { return '요구사항 정의 및 문서화'; } },
+      { re: /(?:일정|마감|데드라인)[^.]{0,10}?(?:맞|지켰|관리|조율|쪼개|나눠)/,
+        term: function () { return '일정 관리 및 리스크 커뮤니케이션'; } },
+      { re: /우선순위[^.]{0,8}?(?:정|세웠|조정|바꿨)/,
+        term: function () { return '우선순위 재정립'; } },
+      { re: /(?:사용자|유저|고객)[^.]{0,12}?(?:인터뷰|설문|조사|불편|니즈)/,
+        term: function () { return '사용자 리서치 기반 니즈 검증'; } },
+      { re: /(?:화면|플로우|프로세스|기능)[^.]{0,10}?(?:바꾸|개선|정리|만들)/,
+        term: function () { return 'UX 플로우 개선'; } },
+      { re: /(?:데이터|지표|숫자)[^.]{0,10}?(?:보고|확인|분석|봤)/,
+        term: function () { return '데이터 기반 의사결정'; } },
+      { re: /(?:문서|기획서|와이어프레임|피그마|figma)[^.]{0,8}?(?:작성|만들|정리)/,
+        term: function () { return '기획 문서화 및 프로토타이핑'; } }
+    ],
+    sales: [
+      { re: /(?:고객|손님)[^.]{0,12}?(?:불만|컴플레인|클레임|화내|화를|항의)[^.]{0,12}?(?:해결|풀|달래|마무리)/,
+        term: function () { return '고객 클레임 해결 및 리텐션 관리'; } },
+      { re: /(?:매출|실적|목표)[^.]{0,8}?(?:올|달성|넘|증가)/,
+        term: function () { return '매출 목표 달성'; } },
+      { re: /(?:재구매|단골|재방문)[^.]{0,8}?(?:늘|증가|많아)/,
+        term: function () { return '고객 재구매율 개선'; } },
+      { re: /(?:문의|응대|전화)[^.]{0,10}?(?:처리|줄|빨라|정리|매뉴얼)/,
+        term: function () { return '응대 프로세스 표준화'; } },
+      { re: /(?:설득|제안|추천)[^.]{0,10}/,
+        term: function () { return '고객 니즈 기반 제안'; } },
+      { re: /(?:거절|거부)[^.]{0,10}?(?:넘|이겨|해결|다시)/,
+        term: function () { return '거절 극복 및 대안 제시'; } }
+    ],
+    dev: [
+      { re: /(?:오류|에러|버그)[^.]{0,10}?(?:고쳤|해결|잡|수정)/,
+        term: function () { return '결함 수정 및 안정성 개선'; } },
+      { re: /(?:속도|성능|로딩)[^.]{0,10}?(?:빨라|개선|최적화|줄)/,
+        term: function () { return '성능 최적화'; } },
+      { re: /자동화[^.]{0,12}?(?:했|구축|만들|돌|짜)/,
+        term: function () { return '업무 자동화 파이프라인 구축'; } },
+      { re: /(?:엑셀|스프레드시트|SQL|sql|파이썬|파이선|python|판다스|크롤링)[^.]{0,12}?(?:했|짜|돌|만들|분석)/,
+        term: function () { return '데이터 처리·분석 자동화'; } },
+      { re: /(?:배포|깃|git|깃헙|github|커밋)[^.]{0,10}?(?:했|올렸|관리|자동)/,
+        term: function () { return '버전 관리 및 배포 프로세스 운영'; } },
+      { re: /(?:테스트|테스트코드)[^.]{0,10}?(?:작성|짜|돌|했)/,
+        term: function () { return '테스트 코드 작성 및 검증'; } },
+      { re: /(?:협업|코드리뷰|리뷰)[^.]{0,10}?(?:했|받|남겼)/,
+        term: function () { return '코드 리뷰 기반 협업'; } }
+    ],
+    general: [
+      { re: /(?:갈등|싸움|의견 충돌)/,
+        term: function () { return '이해관계자 조율 및 합의 도출'; } },
+      { re: /(?:설득|납득)/,
+        term: function () { return '커뮤니케이션을 통한 합의 형성'; } },
+      { re: /(?:시간|일정)[^.]{0,8}?(?:줄|단축|맞)/,
+        term: function () { return '리드타임 단축'; } },
+      { re: /(?:실수|실패)[^.]{0,12}?(?:고쳤|개선|바꿨|배웠|다시)/,
+        term: function () { return '실패 원인 분석 및 재발 방지'; } },
+      { re: /(?:혼자|처음)[^.]{0,12}?(?:배웠|공부|해냈|시작)/,
+        term: function () { return '자기주도 학습 및 실행력'; } }
+    ]
+  };
+
+  /* =========================================================
+     3. 엔진 (순수 함수)
+     ========================================================= */
+  function hasAny(t, list) {
+    var found = [];
+    for (var i = 0; i < list.length; i++) {
+      if (t.indexOf(list[i]) >= 0) found.push(list[i]);
+    }
+    return found;
+  }
+
+  function splitClauses(text) {
+    var out = [];
+    var sentences = String(text || '').split(/[.!?~\n\r]+/);
+    var connectors = /^(?:그래서|그런데|근데|그리고|하지만|그래가지고|결국|그러다가|그 후|그 뒤|이후|나중에)\s?/;
+    for (var i = 0; i < sentences.length; i++) {
+      var s = sentences[i].trim();
+      if (!s) continue;
+      var chunks = s.split(/\s+(?=(?:그래서|그런데|근데|그리고|하지만|그래가지고|결국|그러다가|그 후|그 뒤)\s?)/);
+      for (var j = 0; j < chunks.length; j++) {
+        var c = chunks[j].trim();
+        if (!c) continue;
+        var pieces = [c];
+        var seps = ['는데', '지만', '어서', '아서', '니까', '다가', '더니'];
+        for (var k = 0; k < seps.length; k++) {
+          var next = [];
+          for (var p = 0; p < pieces.length; p++) {
+            var piece = pieces[p];
+            var idx = piece.indexOf(seps[k]);
+            if (idx > 1 && idx + seps[k].length < piece.length - 1) {
+              next.push(piece.slice(0, idx + seps[k].length).trim());
+              next.push(piece.slice(idx + seps[k].length).trim());
+            } else {
+              next.push(piece);
+            }
+          }
+          pieces = next;
+        }
+        for (var q = 0; q < pieces.length; q++) {
+          var t = pieces[q].trim();
+          if (t.length > 1) out.push(t);
+        }
+      }
+    }
+    return out;
+  }
+
+  function scoreClause(c) {
+    var sc = { S: 0, T: 0, A: 0, R: 0 };
+    var hits = { S: [], T: [], A: [], R: [] };
+
+    var org = hasAny(c, S_ORG);
+    if (org.length) { sc.S += 2 * Math.min(org.length, 2); hits.S = hits.S.concat(org); }
+    var tm = hasAny(c, S_TIME);
+    if (tm.length) { sc.S += 1.5 * Math.min(tm.length, 2); hits.S = hits.S.concat(tm); }
+    if (/(\d+)\s*(주|개월|년|일|시간)/.test(c)) sc.S += 1;
+
+    var pb = hasAny(c, T_PROB);
+    if (pb.length) { sc.T += 2 * Math.min(pb.length, 2); hits.T = hits.T.concat(pb); }
+    var gl = hasAny(c, T_GOAL);
+    if (gl.length) { sc.T += 1.5; hits.T = hits.T.concat(gl); }
+
+    var as = hasAny(c, A_STRONG);
+    if (as.length) { sc.A += 2 * Math.min(as.length, 2); hits.A = hits.A.concat(as); }
+    var aw = hasAny(c, A_WEAK);
+    if (aw.length) { sc.A += 1 * Math.min(aw.length, 2); hits.A = hits.A.concat(aw); }
+
+    var rs = hasAny(c, R_STRONG);
+    if (rs.length) { sc.R += 2 * Math.min(rs.length, 2); hits.R = hits.R.concat(rs); }
+    if (/\d[\d,.]*\s*(배|%|퍼센트)/.test(c)) sc.R += 2;
+    if (/\d[\d,.]*\s*(만|천|억)\s*(넘|돌파|찍|달성)/.test(c)) sc.R += 2;
+    if (/\d[\d,.]*\s*(명|건|개(?!월)|회|위|등|자리)/.test(c)) sc.R += 1;
+    if (/→|에서\s*[\d,.]+\s*(만|천)?\s*(으로|로)/.test(c)) sc.R += 1;
+
+    return { sc: sc, hits: hits };
+  }
+
+  function analyze(text, biasSlot) {
+    var clauses = splitClauses(text);
+    var ev = { S: [], T: [], A: [], R: [] };
+    var max = { S: 0, T: 0, A: 0, R: 0 };
+    var order = ['R', 'T', 'A', 'S'];
+    var scored = [];
+
+    for (var i = 0; i < clauses.length; i++) {
+      var c = clauses[i];
+      var r = scoreClause(c);
+      var sc = r.sc;
+      if (biasSlot && sc[biasSlot] > 0) sc[biasSlot] += 1.5;
+      for (var s = 0; s < SLOTS.length; s++) {
+        var key = SLOTS[s];
+        if (sc[key] > max[key]) max[key] = sc[key];
+      }
+      var best = '';
+      var bestV = 0;
+      for (var o = 0; o < order.length; o++) {
+        var kk = order[o];
+        if (sc[kk] > bestV + 0.01) { bestV = sc[kk]; best = kk; }
+      }
+      scored.push({ c: c, sc: sc });
+      if (best && bestV >= 1.5) ev[best].push(c);
     }
 
-    lenPills.querySelectorAll(".len-btn").forEach(b => {
-      b.onclick = () => {
-        selectedLen = b.dataset.len;
-        lenPills.querySelectorAll(".len-btn").forEach(x => x.classList.remove("active"));
-        b.classList.add("active");
-      };
-    });
-
-    function buildPrompt() {
-      const raw = rawInput.value.trim();
-      if (!raw) {
-        alert("먼저 왼쪽 칸에 경험을 편하게 적어 주세요!");
-        return;
+    var filled = { S: false, T: false, A: false, R: false };
+    for (var s2 = 0; s2 < SLOTS.length; s2++) {
+      var k2 = SLOTS[s2];
+      filled[k2] = max[k2] >= 2;
+      /* 채워진 판정인데 근거 문장이 다른 칸으로 배정된 경우 보완 */
+      if (filled[k2] && !ev[k2].length) {
+        var bi = -1, bv = 0;
+        for (var q = 0; q < scored.length; q++) {
+          if (scored[q].sc[k2] > bv) { bv = scored[q].sc[k2]; bi = q; }
+        }
+        if (bi >= 0) ev[k2].push(scored[bi].c);
       }
-      const job = jobInput.value.trim() || "신입/인턴 (직무 미지정)";
-      const catText = selectedCat === "자동분류"
-        ? "직무역량 / 도전·성취 / 협업·갈등 / 문제해결 / 실패·극복 중 가장 어울리는 유형을 자동으로 선택해 줘."
-        : `[${selectedCat}] 유형 문항에 맞춰 작성해 줘.`;
-
-      promptOut.value = `너는 국내 대기업·중견기업 채용 서류 합격을 돕는 전문 자소서 컨설턴트야.
-아래에 내가 친구한테 말하듯 편하게 적은 경험 원문을 바탕으로, 실제 자기소개서에 바로 제출할 수 있는 수준의 글로 바꿔 줘.
-
-[조건]
-- 지원 직무: ${job}
-- 문항 유형: ${catText}
-- 목표 분량: 공백 포함 약 ${selectedLen}
-- 구조: 두괄식 [소제목] → 상황/문제(S/T) → 내가 한 구체적 행동(A) → 수치·변화 중심 결과(R) → 직무 연결 배운 점
-- 주의: 원문에 없는 성과나 숫자를 지어내지 말고, 보완하면 좋을 수치나 디테일이 있다면 마지막에 질문 2개만 덧붙여 줘.
-- '열정과 도전정신으로', '단순히 A를 넘어 B' 같은 상투적 표현은 빼고 담백하고 논리적인 문체로 써 줘.
-
-[내 경험 원문]
-${raw}`;
     }
 
-    genBtn.onclick = buildPrompt;
+    return { clauses: clauses, ev: ev, max: max, filled: filled };
+  }
 
-    copyBtn.onclick = async () => {
-      if (!promptOut.value.trim()) buildPrompt();
-      if (!promptOut.value.trim()) return;
-      try {
-        await navigator.clipboard.writeText(promptOut.value);
-      } catch (e) {
-        promptOut.select();
-        document.execCommand("copy");
+  function norm(t) {
+    return String(t || '').replace(/\s+/g, '').replace(/[.,!?~]/g, '');
+  }
+
+  function hasClause(arr, c) {
+    var n = norm(c);
+    for (var i = 0; i < arr.length; i++) if (norm(arr[i]) === n) return true;
+    return false;
+  }
+
+  function clean(t) {
+    if (!t) return '';
+    var x = String(t).replace(/[ㅋㅎㅠㅜ]{2,}/g, ' ').replace(/\s+/g, ' ').trim();
+    x = x.replace(/^[,.\s]+/, '').replace(/[,.\s]+$/, '');
+    x = x.replace(/^(?:그래서|그러면|그럼|결국|그니까|그니깐|암튼|일단|약간|진짜|완전|되게|엄청|너무|막|그냥)\s+/, '');
+    x = x.replace(/^(?:내가|나는|저는|제가)\s+/, '');
+    x = x.replace(/(었|았|였)어$/, '$1다');
+    x = x.replace(/거든$/, '').replace(/거야$/, '').replace(/ㅋ+$/, '');
+    x = x.replace(/[,\s]+$/, '');
+    return x;
+  }
+
+  function formal(t) {
+    if (!t) return '';
+    return String(t)
+      .replace(/안 나왔/g, '나오지 않았')
+      .replace(/안 나오/g, '나오지 않')
+      .replace(/안 됐/g, '되지 않았')
+      .replace(/안 되/g, '되지 않')
+      .replace(/안 맞/g, '맞지 않')
+      .replace(/잘 안 /g, '제대로 ')
+      .replace(/했는데/g, '했으나')
+      .replace(/였는데/g, '였으나')
+      .replace(/됐는데/g, '됐으나')
+      .replace(/인데/g, '이었으나')
+      .replace(/엄청/g, '크게')
+      .replace(/되게/g, '상당히')
+      .replace(/진짜/g, '실제')
+      .replace(/완전/g, '매우')
+      .replace(/너무/g, '지나치게')
+      .replace(/약간/g, '다소')
+      .replace(/ㅋ+/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function asSentence(t) {
+    var x = String(t || '').trim().replace(/[,;.]+$/, '');
+    if (!x) return '';
+    if (/(다|음|함|는데|으나|지만|며|고|서|요)$/.test(x)) return x + '.';
+    if (/(었|았|였)$/.test(x)) return x + '다.';
+    return x + '였다.';
+  }
+
+  function speak(t) {
+    var x = String(t || '').trim().replace(/[,;.]+$/, '');
+    if (!x) return '';
+    if (/(었|았|였)다$/.test(x)) return x.replace(/다$/, '습니다.');
+    if (/이다$/.test(x)) return x.replace(/이다$/, '입니다.');
+    if (/는데$/.test(x)) return x + '요.';
+    if (/다$/.test(x)) return x + '.';
+    if (/(음|함)$/.test(x)) return x + '.';
+    return x + '입니다.';
+  }
+
+  function collectTerms(text, job) {
+    var rules = JARGON[job] || JARGON.general;
+    var terms = [];
+    for (var i = 0; i < rules.length; i++) {
+      var rule = rules[i];
+      var re = new RegExp(rule.re.source, 'g');
+      var m;
+      var guard = 0;
+      while ((m = re.exec(text)) !== null && guard < 20) {
+        guard++;
+        var term = rule.term(m);
+        if (!term) continue;
+        var dup = false;
+        for (var j = 0; j < terms.length; j++) if (terms[j].term === term) dup = true;
+        if (!dup) {
+          var from = String(m[0] || '').replace(/\s+/g, ' ').trim();
+          if (from.length > 30) from = from.slice(0, 29) + '…';
+          terms.push({ from: from, term: term });
+        }
       }
-      copyBtn.textContent = "✅ 복사 완료!";
-      copyBtn.classList.add("done");
-      setTimeout(() => {
-        copyBtn.textContent = "📋 프롬프트 복사";
-        copyBtn.classList.remove("done");
-      }, 1500);
+    }
+    return terms;
+  }
+
+  function corePhrase(s) {
+    if (!s) return '';
+    var x = String(s).trim().split(/\s+/).slice(0, 7).join(' ');
+    x = x.replace(/(?:했는데|였는데|하는데|인데|했으나|였으나|됐는데)$/, '');
+    x = x.replace(/[,\s]+$/, '');
+    x = x.replace(/(?:에서|으로|로|에|때|당시|부터|까지)$/, '');
+    x = x.replace(/(?:했|였|하|되)$/, '');
+    if (x.length > 24) x = x.slice(0, 23) + '…';
+    return x;
+  }
+
+  var VERB_MAP = { '넘': '돌파', '돌파': '돌파', '달성': '달성', '증가': '증가', '상승': '증가', '올랐': '증가', '개선': '개선', '확보': '확보', '줄었': '감소', '감소': '감소' };
+
+  function resultHeadline(r, metric) {
+    if (!r) return '';
+    var m = r.match(/(\d[\d,.]*)\s*(만|천|억|배|%|명|건|개|회|위|등)\s*(?:[을를이가은는도])?\s*[^\s]{0,3}?(넘|돌파|달성|증가|상승|올랐|개선|확보|줄었|감소)/);
+    if (m) {
+      var num = m[1] + (m[2] || '');
+      var v = VERB_MAP[m[3]] || m[3];
+      return (metric ? metric + ' ' : '') + num + ' ' + v;
+    }
+    var t = String(r).trim();
+    if (t.length > 28) t = t.slice(0, 27) + '…';
+    return t;
+  }
+
+  function buildResult(opts) {
+    var job = opts.job || 'marketer';
+    var label = jobLabel(job);
+    var ev = opts.ev;
+    var done = opts.done;
+
+    var cS = clean(ev.S.join(' '));
+    var cT = clean(ev.T.join(' '));
+    var cA = clean(ev.A.join(' '));
+    var cR = clean(ev.R.join(' '));
+
+    var missing = [];
+    for (var i = 0; i < SLOTS.length; i++) if (!done[SLOTS[i]]) missing.push(SLOTS[i]);
+
+    var all = [cS, cT, cA, cR].join(' ');
+    var terms = collectTerms(all, job);
+
+    var sF = formal(cS), tF = formal(cT), aF = formal(cA), rF = formal(cR);
+
+    var metric = '';
+    for (var mi = 0; mi < METRICS.length; mi++) {
+      if (all.indexOf(METRICS[mi]) >= 0) { metric = METRICS[mi]; break; }
+    }
+
+    /* 제목 */
+    var sCore = corePhrase(sF || cS);
+    var rHead = resultHeadline(rF || cR, metric);
+    var title;
+    if (rHead && sCore) title = '[' + sCore + '] ' + rHead;
+    else if (rHead) title = rHead;
+    else if (sCore) title = sCore + ' 경험 정리';
+    else title = label + ' 경험 정리';
+
+    /* 자소서 한 문단 */
+    var parts = [];
+    var sT = '';
+    if (sF && tF) {
+      sT = /(으나|는데)$/.test(sF) ? sF + ', ' + tF : sF + '. ' + tF;
+    } else if (sF) {
+      sT = sF;
+    } else if (tF) {
+      sT = tF;
+    }
+    if (sT) parts.push(asSentence(sT));
+    if (aF) parts.push((tF ? '이를 해결하기 위해 ' : '그래서 ') + asSentence(aF));
+    if (rF) parts.push('그 결과 ' + asSentence(rF));
+    if (parts.length) {
+      var termNames = terms.slice(0, 2).map(function (t) { return t.term; });
+      if (termNames.length) {
+        parts.push('이 과정에서 ' + termNames.join(', ') + ' 성과를 직접 만들어 내며, ' + label + ' 업무에서 데이터를 근거로 문제를 정의하고 개선하는 방식을 체득했다.');
+      } else {
+        parts.push('이 경험을 통해 ' + label + ' 직무에서 필요한 문제 정의와 실행, 성과 검증의 흐름을 체득했다.');
+      }
+    }
+    var essay = parts.join(' ');
+
+    /* 면접 30초 */
+    var chunks = [];
+    if (cS) chunks.push(speak(cS));
+    if (cT) chunks.push(speak(cT));
+    if (cA) chunks.push('그래서 ' + speak(cA));
+    if (cR) chunks.push('결과적으로 ' + speak(cR));
+    if (chunks.length) {
+      var t0 = terms.length ? terms[0].term : '';
+      chunks.push(t0
+        ? '이 과정에서 ' + t0 + ' 성과를 직접 만들어 봤습니다.'
+        : label + ' 업무의 기본기를 몸으로 익힌 경험입니다.');
+    }
+    var speech = chunks.join(' ');
+
+    return {
+      job: job,
+      jobLabel: label,
+      title: title,
+      s: sF, t: tF, a: aF, r: rF,
+      missing: missing,
+      terms: terms,
+      essay: essay,
+      speech: speech,
+      metric: metric,
+      at: Date.now()
     };
+  }
 
-    function loadSaved() {
-      try {
-        return JSON.parse(localStorage.getItem("juicer_saved") || "[]");
-      } catch (e) { return []; }
+  /* =========================================================
+     4. 대화 멘트
+     ========================================================= */
+  var PRAISE = {
+    S: ['오 상황까지 딱 나왔어 👏', '어디서 한 건지 바로 나왔네!', '좋아, 배경은 충분해!', '오케이, 판이 깔렸어 ㅋㅋ'],
+    T: ['오 그 고민 완전 자소서 각인데?', '어 ㅋㅋ 그게 제일 중요한 포인트야!', '목표가 잡혔어, 좋아!', '오 이 부분 긁어야 해 ㅋㅋ'],
+    A: ['어 ㅋㅋ 너 대단한데?! 직접 해본 게 제일 세다!', '오 이건 진짜 강점이야!', '행동까지 나오면 반은 먹고 들어가 ㅋㅋ', '와 이건 면접에서 써먹을 수 있겠는데?'],
+    R: ['와 이건 숫자로 말되는데?! 🔥', '오 결과까지 나오면 완전체야!', '이건 자소서에 바로 박아도 되겠는데?', '어 ㅋㅋ 이거 진짜 잘했네!']
+  };
+
+  var ASK = {
+    S: [
+      '잠깐만, 여기서 딱 하나만 더 물어볼게!\n이거 언제·어디서 한 거야? 동아리·공모전·인턴·알바 같은 배경도 알려줘 😊',
+      '상황이 조금 더 필요해!\n"언제, 어디서, 누구랑" 중에 아는 것만 편하게 말해줘.'
+    ],
+    T: [
+      '오케이, 그때 목표나 고민이 뭐였어?\n"이게 안 돼서 힘들었다" 같은 것도 완전 좋아!',
+      '여기서 하나만 더!\n그 상황에서 네가 꼭 해결해야 했던 숙제는 뭐였어?'
+    ],
+    A: [
+      '그래서 너가 직접 뭘 했어?\n바꾼 것, 시도한 것, 만든 것 중에 하나만 말해줘!',
+      '행동이 조금 더 궁금해 ㅋㅋ\n"누구한테 뭘 했는지"까지 나오면 완벽해!'
+    ],
+    R: [
+      '마지막 하나!\n그래서 결과는 어땠어? 숫자가 있으면 제일 좋고, "반응이 좋아졌다" 정도도 OK!',
+      '결과만 남았어!\n전이랑 비교해서 어떻게 달라졌는지 알려줘 🙏'
+    ]
+  };
+
+  var CHIPS = {
+    S: [
+      { label: '작년 여름, ○○에서 ', insert: '작년 여름, ' },
+      { label: '이번 학기 공모전에서 ', insert: '이번 학기 공모전에서 ' },
+      { label: '인턴으로 일하던 때 ', insert: '인턴으로 일하던 때 ' }
+    ],
+    T: [
+      { label: '목표는 ○○였는데 ', insert: '목표는 ' },
+      { label: '근데 ○○가 잘 안 됐어 ', insert: '근데 ' },
+      { label: '시간이 ○○밖에 없었어 ', insert: '시간이 ' }
+    ],
+    A: [
+      { label: '내가 직접 ○○했어 ', insert: '그래서 내가 직접 ' },
+      { label: '○○를 분석해서 ○○를 바꿨어 ', insert: '그래서 ' },
+      { label: '먼저 ○○한 다음에 ○○했어 ', insert: '먼저 ' }
+    ],
+    R: [
+      { label: '○○가 ○○만큼 늘었어 ', insert: '그 결과 ' },
+      { label: '결국 ○○를 달성했어 ', insert: '결국 ' },
+      { label: '전에는 ○○였는데 이제 ○○야 ', insert: '전에는 ' }
+    ]
+  };
+
+  var MISS_HINT = {
+    S: '언제·어디서·누구랑 했는지 한 줄이면 채워져! (예: "작년 여름, 동아리 인스타 운영")',
+    T: '그때 목표나 고민이 뭐였는지 알려주면 훨씬 세져. (예: "조회수가 잘 안 나와서 고민")',
+    A: '네가 직접 한 행동을 적어줘. (예: "잘 되는 계정들을 분석해서 자막을 바꿈")',
+    R: '숫자로 된 결과가 있으면 제일 좋아. (예: "반응이 좋아지고 저장 수가 늘어남")'
+  };
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  /* =========================================================
+     5. 상태 & 저장
+     ========================================================= */
+  var SESSION_KEY = 'juicer_v2_session';
+  var BOX_KEY = 'juicer_v2_box';
+
+  function freshState(job) {
+    return {
+      job: job || 'marketer',
+      msgs: [],
+      ev: { S: [], T: [], A: [], R: [] },
+      done: { S: false, T: false, A: false, R: false },
+      asked: { S: 0, T: 0, A: 0, R: 0 },
+      askedSlot: null,
+      raw: '',
+      turns: 0,
+      finished: false,
+      jobTold: false,
+      day: todayLabel()
+    };
+  }
+
+  var state = freshState();
+
+  function todayLabel() {
+    var d = new Date();
+    var w = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + w + '요일';
+  }
+
+  function saveSession() {
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function loadSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s || !s.msgs || !s.msgs.length) return null;
+      if (!s.ev) s.ev = { S: [], T: [], A: [], R: [] };
+      if (!s.done) s.done = { S: false, T: false, A: false, R: false };
+      if (!s.asked) s.asked = { S: 0, T: 0, A: 0, R: 0 };
+      if (!s.day) s.day = todayLabel();
+      return s;
+    } catch (e) { return null; }
+  }
+
+  function loadBox() {
+    try {
+      var raw = localStorage.getItem(BOX_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function saveBox(arr) {
+    try { localStorage.setItem(BOX_KEY, JSON.stringify(arr.slice(0, 40))); } catch (e) {}
+  }
+
+  /* =========================================================
+     6. DOM
+     ========================================================= */
+  var $ = function (id) { return document.getElementById(id); };
+  var appEl = $('app');
+  var chatEl = $('chat');
+  var jobsEl = $('jobs');
+  var starsEl = $('stars');
+  var subEl = $('sub');
+  var inputEl = $('input');
+  var formEl = $('composer');
+  var juiceBtn = $('juiceBtn');
+  var sendBtn = $('sendBtn');
+  var boxBtn = $('boxBtn');
+  var toastEl = $('toast');
+  var sheetWrap = $('sheetWrap');
+  var sheetBody = $('sheetBody');
+  var sheetBg = $('sheetBg');
+  var sheetClose = $('sheetClose');
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* ---------- 직무 칩 ---------- */
+  function renderJobs() {
+    jobsEl.innerHTML = '';
+    for (var i = 0; i < JOB_LIST.length; i++) {
+      (function (job) {
+        var b = el('button', 'job' + (state.job === job.id ? ' on' : ''), job.emoji + ' ' + job.label);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', state.job === job.id ? 'true' : 'false');
+        b.onclick = function () { chooseJob(job.id); };
+        jobsEl.appendChild(b);
+      })(JOB_LIST[i]);
+    }
+  }
+
+  function chooseJob(id) {
+    if (state.job === id) return;
+    state.job = id;
+    renderJobs();
+    saveSession();
+    if (state.finished) {
+      botSay('직무를 ' + jobLabel(id) + '(으)로 바꿨어! "새 경험" 누르면 이 직무 용어로 다시 착즙해 줄게 😉', [], 250);
+      return;
+    }
+    botSay('오키! ' + jobLabel(id) + ' 기준으로 착즙해 줄게 ' + '🍊', [], 250);
+  }
+
+  /* ---------- STAR 배지 ---------- */
+  function renderStars() {
+    starsEl.innerHTML = '';
+    var count = 0;
+    for (var i = 0; i < SLOTS.length; i++) {
+      var k = SLOTS[i];
+      var on = !!state.done[k];
+      if (on) count++;
+      var b = el('button', 'st' + (on ? ' on' : ''));
+      b.type = 'button';
+      b.setAttribute('aria-label', k + ' ' + SLOT_NAME[k] + (on ? ' 채워짐' : ' 비어 있음'));
+      var dot = el('span', 'dot', on ? '✓' : k);
+      var lb = el('span', 'lb', SLOT_NAME[k]);
+      b.appendChild(dot);
+      b.appendChild(lb);
+      b.title = on ? (state.ev[k][0] || '') : SLOT_NAME[k] + ' 빈칸';
+      (function (slot, isOn) {
+        b.onclick = function () { peek(slot, isOn); };
+      })(k, on);
+      starsEl.appendChild(b);
+    }
+    var left = 4 - count;
+    subEl.textContent = count === 4
+      ? 'STAR 4/4 완성! 착즙 준비 끝 🍊'
+      : 'STAR ' + count + '/4 · 빵꾸 ' + left + '개';
+  }
+
+  function peek(slot, on) {
+    if (on && state.ev[slot].length) {
+      showToast(slot + ' ' + SLOT_NAME[slot] + ': ' + state.ev[slot].join(' / '));
+    } else {
+      showToast(slot + ' ' + SLOT_NAME[slot] + ' 빈칸! ' + MISS_HINT[slot]);
+    }
+  }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
+  }
+
+  /* ---------- 대화 렌더 ---------- */
+  function scrollBottom(smooth) {
+    try {
+      chatEl.scrollTo({ top: chatEl.scrollHeight, behavior: smooth === false ? 'auto' : 'smooth' });
+    } catch (e) {
+      chatEl.scrollTop = chatEl.scrollHeight;
+    }
+  }
+
+  function timeText(ts) {
+    var d = new Date(ts || Date.now());
+    var h = d.getHours();
+    var m = d.getMinutes();
+    var ap = h < 12 ? '오전' : '오후';
+    var hh = h % 12 === 0 ? 12 : h % 12;
+    return ap + ' ' + hh + ':' + (m < 10 ? '0' + m : m);
+  }
+
+  function msgNode(m) {
+    if (m.role === 'card') {
+      var cw = el('div', 'cardmsg');
+      var av0 = el('div', 'avatar', '🍊');
+      av0.style.marginTop = '0';
+      cw.appendChild(av0);
+      cw.appendChild(cardNode(m.result));
+      return cw;
+    }
+    var wrap = el('div', 'msg ' + (m.role === 'me' ? 'me' : 'bot'));
+    if (m.role === 'bot') wrap.appendChild(el('div', 'avatar', '🍊'));
+    var col = el('div', 'col');
+    if (m.role === 'bot') col.appendChild(el('div', 'who', '경험착즙기'));
+    var bub = el('div', 'bubble', m.text || '');
+    col.appendChild(bub);
+    if (m.chips && m.chips.length) {
+      var row = el('div', 'chips');
+      for (var i = 0; i < m.chips.length; i++) {
+        (function (chip) {
+          var c = el('button', 'chip' + (chip.juice ? ' juice' : ''), chip.label);
+          c.type = 'button';
+          c.onclick = function () {
+            if (chip.juice) { liquidate(false); return; }
+            if (chip.job) { chooseJob(chip.job); return; }
+            if (chip.insert != null) {
+              inputEl.value = chip.insert;
+              inputEl.focus();
+              autoGrow();
+            }
+          };
+          row.appendChild(c);
+        })(m.chips[i]);
+      }
+      col.appendChild(row);
+    }
+    col.appendChild(el('div', 'time', timeText(m.at)));
+    wrap.appendChild(col);
+    return wrap;
+  }
+
+  function renderAll() {
+    chatEl.innerHTML = '';
+    var day = el('div', 'day');
+    day.appendChild(el('span', null, state.day));
+    chatEl.appendChild(day);
+    for (var i = 0; i < state.msgs.length; i++) {
+      chatEl.appendChild(msgNode(state.msgs[i]));
+    }
+    renderStars();
+    scrollBottom(false);
+  }
+
+  function pushMsg(m) {
+    m.at = m.at || Date.now();
+    state.msgs.push(m);
+    chatEl.appendChild(msgNode(m));
+    saveSession();
+    scrollBottom();
+  }
+
+  /* ---------- 타이핑 & 봇 말풍선 ---------- */
+  var queue = Promise.resolve();
+  var typingEl = null;
+
+  function showTyping() {
+    if (typingEl) return;
+    var w = el('div', 'msg bot');
+    w.appendChild(el('div', 'avatar', '🍊'));
+    var col = el('div', 'col');
+    col.appendChild(el('div', 'who', '경험착즙기'));
+    var b = el('div', 'bubble');
+    var t = el('div', 'typing');
+    t.appendChild(el('i'));
+    t.appendChild(el('i'));
+    t.appendChild(el('i'));
+    b.appendChild(t);
+    col.appendChild(b);
+    w.appendChild(col);
+    typingEl = w;
+    chatEl.appendChild(w);
+    scrollBottom();
+  }
+
+  function hideTyping() {
+    if (!typingEl) return;
+    if (typingEl.parentNode) typingEl.parentNode.removeChild(typingEl);
+    typingEl = null;
+  }
+
+  function botSay(text, chips, delay) {
+    queue = queue.then(function () {
+      return new Promise(function (resolve) {
+        showTyping();
+        setTimeout(function () {
+          hideTyping();
+          pushMsg({ role: 'bot', text: text, chips: chips || [], at: Date.now() });
+          resolve();
+        }, delay == null ? 480 : delay);
+      });
+    }).catch(function () {});
+    return queue;
+  }
+
+  /* =========================================================
+     7. 대화 로직
+     ========================================================= */
+  function greet() {
+    botSay('안녕! 나는 경험착즙기야 🍊', [], 260);
+    botSay('자소서에 쓸 경험을 친구한테 말하듯 편하게 던져줘.\n예) "작년에 동아리에서 릴스 운영했는데 조회수가 잘 안 나왔어. 그래서 잘 되는 계정들을 분석해서 첫 2초 자막을 바꿨어."', [], 620);
+    botSay('위에서 직무 고르면 그 직무 용어로 바꿔줄게!\n바로 결과가 궁금하면 아래 🍊 뽑기 버튼 눌러도 돼 ㅋㅋ', [], 560);
+  }
+
+  function onSend() {
+    var text = inputEl.value.trim();
+    if (!text) return;
+    if (state.finished) {
+      showToast('이미 완성했어! 카드의 "🔄 새 경험"을 눌러줘 🍊');
+      return;
+    }
+    inputEl.value = '';
+    autoGrow();
+    handleUser(text);
+  }
+
+  function handleUser(text) {
+    pushMsg({ role: 'me', text: text, at: Date.now() });
+    state.turns++;
+    state.raw = (state.raw + ' ' + text).trim();
+
+    var res = analyze(text, state.askedSlot);
+    var newly = [];
+    for (var i = 0; i < SLOTS.length; i++) {
+      var k = SLOTS[i];
+      var list = res.ev[k];
+      for (var j = 0; j < list.length; j++) {
+        if (!hasClause(state.ev[k], list[j])) state.ev[k].push(list[j]);
+      }
+      if (res.filled[k] && !state.done[k]) {
+        state.done[k] = true;
+        newly.push(k);
+      }
+    }
+    state.askedSlot = null;
+    renderStars();
+    saveSession();
+
+    var allDone = state.done.S && state.done.T && state.done.A && state.done.R;
+
+    if (allDone) {
+      botSay(praiseFor(newly, true), [], 520).then(function () { liquidate(false); });
+      return;
     }
 
-    function renderSaved() {
-      const list = loadSaved();
-      expList.innerHTML = "";
-      list.forEach((item, idx) => {
-        const div = document.createElement("div");
-        div.className = "exp-item";
-        div.innerHTML = `
-          <div class="exp-top">
-            <span class="tag">${item.cat}</span>
-            <button type="button" class="del-btn">삭제</button>
-          </div>
-          <p class="exp-body"></p>
-        `;
-        div.querySelector(".exp-body").textContent = item.text;
-        div.querySelector(".del-btn").onclick = () => {
-          const next = loadSaved();
-          next.splice(idx, 1);
-          localStorage.setItem("juicer_saved", JSON.stringify(next));
-          renderSaved();
+    var praise = praiseFor(newly, false);
+    if (praise) botSay(praise, [], 460);
+
+    askNext();
+  }
+
+  function praiseFor(newly, complete) {
+    if (complete) {
+      var nm = newly.map(function (k) { return SLOT_NAME[k]; }).join('·');
+      return (newly.length ? '오 ' + nm + '까지 완벽해 ㅋㅋ ' : '') + 'S·T·A·R 다 채웠어! 지금 착즙해 줄게 🍊✨';
+    }
+    if (!newly.length) {
+      if (state.turns > 1) return '오키, 계속 듣고 있어 👂';
+      return '';
+    }
+    if (newly.length >= 2) {
+      var names = newly.map(function (k) { return SLOT_NAME[k]; }).join('·');
+      return '오 ' + names + '까지 한 번에 나왔네 ㅋㅋ 좋아!';
+    }
+    return pick(PRAISE[newly[0]]);
+  }
+
+  function askNext() {
+    var empties = [];
+    for (var i = 0; i < SLOTS.length; i++) if (!state.done[SLOTS[i]]) empties.push(SLOTS[i]);
+    if (!empties.length) { liquidate(false); return; }
+
+    var target = null;
+    for (var j = 0; j < empties.length; j++) {
+      if (state.asked[empties[j]] < 2) { target = empties[j]; break; }
+    }
+
+    if (!target || state.turns >= 12) {
+      botSay('여기까지 들은 걸로 완성본 만들어 볼게!\n아직 빈칸은 카드에 표시해 둘게 🍊', [], 460).then(function () {
+        liquidate(true);
+      });
+      return;
+    }
+
+    state.asked[target]++;
+    state.askedSlot = target;
+    saveSession();
+
+    var askList = ASK[target];
+    var q = askList[Math.min(state.asked[target] - 1, askList.length - 1)];
+    var chips = (CHIPS[target] || []).slice();
+    chips.push({ label: '🍊 그만 묻고 바로 뽑을래', juice: true });
+    botSay(q, chips, 560);
+  }
+
+  function liquidate(auto) {
+    if (state.finished) return;
+    var result = buildResult({ job: state.job, ev: state.ev, done: state.done, raw: state.raw });
+    state.finished = true;
+    state.result = result;
+    saveSession();
+    queue = queue.then(function () {
+      pushMsg({ role: 'card', result: result, at: Date.now() });
+      renderStars();
+      if (auto) {
+        return botSay('빈칸은 카드에 표시해 뒀어! 더 채우고 싶으면 "🔄 새 경험"으로 다시 해보자 🍊', [], 420);
+      }
+      return botSay('마음에 안 드는 부분 있으면 "🔄 새 경험" 눌러서 다시 착즙해도 돼 🍊', [], 420);
+    }).catch(function () {});
+  }
+
+  function resetChat(withGreeting) {
+    state = freshState(state.job);
+    saveSession();
+    renderAll();
+    if (withGreeting) greet();
+  }
+
+  /* =========================================================
+     8. 결과 카드
+     ========================================================= */
+  function cardNode(r) {
+    var card = el('div', 'card');
+
+    var top = el('div', 'card-top');
+    top.appendChild(el('b', null, '🧃 완성본 경험정리본'));
+    top.appendChild(el('span', 'job-tag', r.jobLabel));
+    card.appendChild(top);
+
+    card.appendChild(el('h3', 'card-title', r.title));
+
+    var body = el('div', 'card-body');
+    var rows = el('div', 'star-rows');
+
+    for (var i = 0; i < SLOTS.length; i++) {
+      var k = SLOTS[i];
+      var val = r[k.toLowerCase()];
+      var isMiss = !val;
+      var row = el('div', 'srow');
+      row.appendChild(el('span', 'skey' + (isMiss ? ' off' : ''), k));
+      if (isMiss) {
+        var mv = el('div', 'sval miss');
+        var em = el('em', null, SLOT_NAME[k] + ' 빈칸! ');
+        mv.appendChild(em);
+        mv.appendChild(document.createTextNode(MISS_HINT[k]));
+        row.appendChild(mv);
+      } else {
+        var v = el('div', 'sval');
+        v.appendChild(el('b', null, SLOT_NAME[k]));
+        v.appendChild(document.createTextNode(val));
+        row.appendChild(v);
+      }
+      rows.appendChild(row);
+    }
+    body.appendChild(rows);
+
+    if (r.terms && r.terms.length) {
+      var tw = el('div', 'terms');
+      for (var t = 0; t < r.terms.length; t++) {
+        tw.appendChild(el('span', 'term', '✓ ' + r.terms[t].term));
+      }
+      body.appendChild(tw);
+    }
+
+    /* 자소서 */
+    var b1 = el('div', 'block');
+    var h1 = el('div', 'block-head');
+    h1.appendChild(el('b', null, '✍️ 자소서용 한 문단'));
+    var copy1 = el('button', 'mini', '📋 복사');
+    copy1.type = 'button';
+    copy1.dataset.label = '📋 복사';
+    copy1.onclick = function () { copyText(r.essay, copy1); };
+    h1.appendChild(copy1);
+    b1.appendChild(h1);
+    b1.appendChild(el('p', 'essay', r.essay || '아직 내용이 부족해. 조금만 더 말해줄래?'));
+    body.appendChild(b1);
+
+    /* 면접 */
+    var b2 = el('div', 'block');
+    var h2 = el('div', 'block-head');
+    h2.appendChild(el('b', null, '🎤 면접 30초 말하기'));
+    var copy2 = el('button', 'mini', '📋 복사');
+    copy2.type = 'button';
+    copy2.dataset.label = '📋 복사';
+    copy2.onclick = function () { copyText(r.speech, copy2); };
+    h2.appendChild(copy2);
+    b2.appendChild(h2);
+    b2.appendChild(el('p', 'essay', r.speech || '아직 내용이 부족해. 조금만 더 말해줄래?'));
+    body.appendChild(b2);
+
+    /* 액션 */
+    var acts = el('div', 'card-actions');
+    var saveBtnEl = el('button', 'primary', '💾 보관함에 저장');
+    saveBtnEl.type = 'button';
+    saveBtnEl.onclick = function () { saveToBox(r, saveBtnEl); };
+    acts.appendChild(saveBtnEl);
+    var restart = el('button', 'ghost', '🔄 새 경험');
+    restart.type = 'button';
+    restart.onclick = function () { resetChat(true); };
+    acts.appendChild(restart);
+    body.appendChild(acts);
+
+    card.appendChild(body);
+    return card;
+  }
+
+  function copyText(text, btn) {
+    if (!text) { showToast('복사할 내용이 없어!'); return; }
+    var label = btn.dataset.label || btn.textContent;
+    function done(ok) {
+      btn.textContent = ok ? '✅ 복사됐어!' : '❌ 길게 눌러 복사해줘';
+      setTimeout(function () { btn.textContent = label; }, 1600);
+    }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        done(ok);
+      } catch (e) { done(false); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+
+  function saveToBox(r, btn) {
+    var box = loadBox();
+    var item = {
+      id: 'j' + Date.now(),
+      at: Date.now(),
+      job: r.job,
+      jobLabel: r.jobLabel,
+      title: r.title,
+      s: r.s, t: r.t, a: r.a, r: r.r,
+      missing: r.missing,
+      terms: r.terms,
+      essay: r.essay,
+      speech: r.speech
+    };
+    box.unshift(item);
+    saveBox(box);
+    if (btn) {
+      btn.textContent = '✅ 저장됐어!';
+      btn.disabled = true;
+    }
+    showToast('🧃 내 착즙 보관함에 저장했어!');
+  }
+
+  /* =========================================================
+     9. 보관함 시트
+     ========================================================= */
+  function openBox() {
+    renderBox();
+    sheetWrap.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBox() {
+    sheetWrap.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + timeText(ts);
+  }
+
+  function renderBox() {
+    var box = loadBox();
+    sheetBody.innerHTML = '';
+    if (!box.length) {
+      sheetBody.appendChild(el('div', 'empty', '아직 저장한 경험이 없어!\n착즙한 카드에서 "💾 보관함에 저장"을 눌러봐 🧃'));
+      return;
+    }
+    for (var i = 0; i < box.length; i++) {
+      (function (item, idx) {
+        var wrap = el('div', 'item');
+        var top = el('div', 'item-top');
+        top.appendChild(el('div', 'item-title', item.title || '경험'));
+        top.appendChild(el('div', 'item-date', fmtDate(item.at)));
+        wrap.appendChild(top);
+
+        var body = el('div', 'item-body');
+        var rows = [['S', item.s], ['T', item.t], ['A', item.a], ['R', item.r]];
+        for (var j = 0; j < rows.length; j++) {
+          var p = el('p');
+          p.appendChild(el('b', null, rows[j][0]));
+          p.appendChild(document.createTextNode(rows[j][1] || '빈칸'));
+          body.appendChild(p);
+        }
+        wrap.appendChild(body);
+
+        var acts = el('div', 'item-acts');
+        var c1 = el('button', null, '📋 자소서 복사');
+        c1.type = 'button';
+        c1.onclick = function () { copyText(item.essay, c1); };
+        acts.appendChild(c1);
+        var c2 = el('button', null, '🎤 면접 복사');
+        c2.type = 'button';
+        c2.onclick = function () { copyText(item.speech, c2); };
+        acts.appendChild(c2);
+        var del = el('button', 'del', '삭제');
+        del.type = 'button';
+        del.onclick = function () {
+          var list = loadBox();
+          list.splice(idx, 1);
+          saveBox(list);
+          renderBox();
+          showToast('삭제했어!');
         };
-        expList.appendChild(div);
-      });
+        acts.appendChild(del);
+        wrap.appendChild(acts);
+
+        sheetBody.appendChild(wrap);
+      })(box[i], i);
     }
+  }
 
-    saveResultBtn.onclick = () => {
-      const text = resultInput.value.trim();
-      if (!text) return;
-      const list = loadSaved();
-      list.unshift({ cat: selectedCat, text, at: new Date().toISOString() });
-      localStorage.setItem("juicer_saved", JSON.stringify(list));
-      resultInput.value = "";
-      renderSaved();
-    };
+  /* =========================================================
+     10. 입력 처리 & 초기화
+     ========================================================= */
+  function autoGrow() {
+    inputEl.style.height = 'auto';
+    inputEl.style.height = Math.min(inputEl.scrollHeight, 110) + 'px';
+  }
 
-    renderCats();
-    renderSaved();
-  </script>
+  inputEl.addEventListener('input', autoGrow);
+  inputEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      onSend();
+    }
+  });
+  inputEl.addEventListener('focus', function () {
+    setTimeout(function () { scrollBottom(); }, 260);
+  });
+
+  formEl.addEventListener('submit', function (e) {
+    e.preventDefault();
+    onSend();
+  });
+
+  juiceBtn.addEventListener('click', function () {
+    if (state.finished) {
+      showToast('이미 완성했어! "🔄 새 경험" 눌러줘 🍊');
+      return;
+    }
+    if (!state.ev.S.length && !state.ev.T.length && !state.ev.A.length && !state.ev.R.length) {
+      showToast('먼저 경험을 한 줄이라도 말해줘! 🍊');
+      return;
+    }
+    botSay('오케이, 지금까지 말한 걸로 바로 착즙해 볼게! 🍊', [], 380).then(function () {
+      liquidate(true);
+    });
+  });
+
+  boxBtn.addEventListener('click', openBox);
+  sheetClose.addEventListener('click', closeBox);
+  sheetBg.addEventListener('click', closeBox);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !sheetWrap.hidden) closeBox();
+  });
+
+  /* 모바일 키보드 대응 */
+  (function () {
+    if (!window.visualViewport) return;
+    var vv = window.visualViewport;
+    function fit() {
+      document.documentElement.style.setProperty('--app-h', vv.height + 'px');
+      scrollBottom(false);
+    }
+    vv.addEventListener('resize', fit);
+    vv.addEventListener('scroll', fit);
+    fit();
+  })();
+
+  /* 시작 */
+  (function boot() {
+    var saved = loadSession();
+    if (saved) {
+      state = saved;
+      renderJobs();
+      renderAll();
+    } else {
+      state = freshState('marketer');
+      renderJobs();
+      renderAll();
+      greet();
+    }
+    autoGrow();
+  })();
+
+  /* 디버그용 (화면에는 쓰지 않음) */
+  window.__juicer = {
+    get state() { return state; },
+    send: function (t) { inputEl.value = t; onSend(); },
+    analyze: analyze,
+    build: buildResult,
+    reset: function () { resetChat(true); }
+  };
+})();
+</script>
 </body>
 </html>
