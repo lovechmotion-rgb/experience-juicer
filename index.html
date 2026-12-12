@@ -646,7 +646,8 @@
     '구축', '개발', '구현', '최적화', '개선하', '개선했', '점검', '회의', '공부', '배웠',
     '찾아', '검색', '물어', '확인', '세웠', '짰', '짜서', '올렸', '올려서', '찍었', '찍어',
     '캠페인', '협의', '조율', '중재', '양보', '분담', '배분', '리드', '설계', '피드백',
-    '수정', '보완', '모았', '취합', '요약', '번역', '직접', '먼저', '하나씩', '매일'];
+    '수정', '보완', '모았', '취합', '요약', '번역', '직접', '먼저', '하나씩', '매일',
+    '맞췄', '맞춤', '맞춰'];
   var A_WEAK = ['했다', '했어', '했는데', '진행', '운영', '참여', '도와', '맡아', '관리',
     '함께', '같이', '했음'];
 
@@ -766,36 +767,71 @@
     return found;
   }
 
+  function jongOf(ch) {
+    var c = String(ch).charCodeAt(0);
+    if (isNaN(c) || c < 0xAC00 || c > 0xD7A3) return -1;
+    return (c - 0xAC00) % 28;
+  }
+
+  /* '~고' 연결어미로 문장을 나눔 (광고·최고 같은 단어는 건드리지 않음) */
+  function splitGo(s) {
+    var cuts = [];
+    for (var i = 1; i < s.length - 1; i++) {
+      if (s.charAt(i) !== '고') continue;
+      if (s.charAt(i + 1) !== ' ') continue;
+      var prev = s.charAt(i - 1);
+      if (prev === '하' || prev === '되' || jongOf(prev) === 20) cuts.push(i + 1);
+    }
+    if (!cuts.length) return [s];
+    var res = [];
+    var start = 0;
+    for (var j = 0; j < cuts.length; j++) {
+      res.push(s.slice(start, cuts[j]));
+      start = cuts[j];
+    }
+    res.push(s.slice(start));
+    return res;
+  }
+
   function splitClauses(text) {
     var out = [];
     var sentences = String(text || '').split(/[.!?~\n\r]+/);
-    var connectors = /^(?:그래서|그런데|근데|그리고|하지만|그래가지고|결국|그러다가|그 후|그 뒤|이후|나중에)\s?/;
     for (var i = 0; i < sentences.length; i++) {
-      var s = sentences[i].trim();
-      if (!s) continue;
-      var chunks = s.split(/\s+(?=(?:그래서|그런데|근데|그리고|하지만|그래가지고|결국|그러다가|그 후|그 뒤)\s?)/);
-      for (var j = 0; j < chunks.length; j++) {
-        var c = chunks[j].trim();
-        if (!c) continue;
-        var pieces = [c];
-        var seps = ['는데', '지만', '어서', '아서', '니까', '다가', '더니'];
-        for (var k = 0; k < seps.length; k++) {
-          var next = [];
-          for (var p = 0; p < pieces.length; p++) {
-            var piece = pieces[p];
-            var idx = piece.indexOf(seps[k]);
-            if (idx > 1 && idx + seps[k].length < piece.length - 1) {
-              next.push(piece.slice(0, idx + seps[k].length).trim());
-              next.push(piece.slice(idx + seps[k].length).trim());
-            } else {
-              next.push(piece);
+      var sentence = sentences[i].trim();
+      if (!sentence) continue;
+      var commaParts = sentence.split(/,(?!\d)|，|、/);
+      for (var ci = 0; ci < commaParts.length; ci++) {
+        var p = commaParts[ci].trim();
+        if (!p) continue;
+        var goParts = splitGo(p);
+        for (var gi = 0; gi < goParts.length; gi++) {
+          var s0 = goParts[gi].trim();
+          if (!s0) continue;
+          var chunks = s0.split(/\s+(?=(?:그래서|그런데|근데|그리고|하지만|그래가지고|결국|그러다가|그 후|그 뒤)\s?)/);
+          for (var j = 0; j < chunks.length; j++) {
+            var c = chunks[j].trim();
+            if (!c) continue;
+            var pieces = [c];
+            var seps = ['는데', '지만', '어서', '아서', '니까', '다가', '더니'];
+            for (var k = 0; k < seps.length; k++) {
+              var next = [];
+              for (var pp = 0; pp < pieces.length; pp++) {
+                var piece = pieces[pp];
+                var idx = piece.indexOf(seps[k]);
+                if (idx > 1 && idx + seps[k].length < piece.length - 1) {
+                  next.push(piece.slice(0, idx + seps[k].length).trim());
+                  next.push(piece.slice(idx + seps[k].length).trim());
+                } else {
+                  next.push(piece);
+                }
+              }
+              pieces = next;
+            }
+            for (var q = 0; q < pieces.length; q++) {
+              var t = pieces[q].trim();
+              if (t.length > 1) out.push(t);
             }
           }
-          pieces = next;
-        }
-        for (var q = 0; q < pieces.length; q++) {
-          var t = pieces[q].trim();
-          if (t.length > 1) out.push(t);
         }
       }
     }
@@ -1548,14 +1584,13 @@
     state.finished = true;
     state.result = result;
     saveSession();
-    queue = queue.then(function () {
-      pushMsg({ role: 'card', result: result, at: Date.now() });
-      renderStars();
-      if (auto) {
-        return botSay('빈칸은 카드에 표시해 뒀어! 더 채우고 싶으면 "🔄 새 경험"으로 다시 해보자 🍊', [], 420);
-      }
-      return botSay('마음에 안 드는 부분 있으면 "🔄 새 경험" 눌러서 다시 착즙해도 돼 🍊', [], 420);
-    }).catch(function () {});
+    pushMsg({ role: 'card', result: result, at: Date.now() });
+    renderStars();
+    if (auto) {
+      botSay('빈칸은 카드에 표시해 뒀어! 더 채우고 싶으면 "🔄 새 경험"으로 다시 해보자 🍊', [], 420);
+    } else {
+      botSay('마음에 안 드는 부분 있으면 "🔄 새 경험" 눌러서 다시 착즙해도 돼 🍊', [], 420);
+    }
   }
 
   function resetChat(withGreeting) {
